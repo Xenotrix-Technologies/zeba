@@ -8,6 +8,7 @@ import { useStoreSettings } from '../context/StoreSettingsContext';
 import api from '../services/api';
 import CustomerAuthModal from '../components/CustomerAuthModal';
 import CodOtpModal from '../components/CodOtpModal';
+import SEO from '../components/SEO';
 import { trackInitiateCheckout } from '../utils/metaPixel';
 
 const loadRazorpayScript = () => {
@@ -479,6 +480,7 @@ export default function Checkout() {
 
   return (
     <div className="bg-[#FFF5FA] py-10 sm:py-14">
+      <SEO title="Secure Checkout" noindex={true} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Payment Method Selection */}

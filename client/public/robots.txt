@@ -1,6 +1,49 @@
+# ZEBA Official Robots.txt
+# Website: https://www.zebaofficial.in
+# Contact: info@zebaofficial.in
+
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/*
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /order-tracking
 
+# Explicitly Allow AI Answer Engines & LLM Web Search Crawlers
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+
+User-agent: Amazonbot
+Allow: /
+Disallow: /admin
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+
+# Sitemaps & Machine-Readable AI Knowledge Graph
 Sitemap: https://www.zebaofficial.in/sitemap.xml
+# LLMs Index: https://www.zebaofficial.in/llms.txt
+# Full LLM Monograph: https://www.zebaofficial.in/llms-full.txt

@@ -19,11 +19,12 @@ import {
 } from 'lucide-react';
 import api from '../services/api';
 import WhatsAppIcon from '../components/WhatsAppIcon';
+import SEO from '../components/SEO';
 import { useCart } from '../context/CartContext';
 import { useStoreSettings } from '../context/StoreSettingsContext';
 import { useToast } from '../context/ToastContext';
 import { parseProductImages, DEFAULT_PRODUCT_IMAGE, DEFAULT_DETAIL_IMAGE } from '../utils/imageUtils';
-import { DEFAULT_PRODUCTS, DEFAULT_PRODUCT_REVIEWS, DEFAULT_PRODUCT_FAQS } from '../utils/defaultProducts';
+import { DEFAULT_PRODUCT_REVIEWS, DEFAULT_PRODUCT_FAQS } from '../utils/defaultProducts';
 import { trackViewContent } from '../utils/metaPixel';
 
 export function resolveProduct(prods, targetSlug, searchParams) {
@@ -118,14 +119,12 @@ export default function ProductDetail() {
   const { addToast } = useToast();
   const navigate = useNavigate();
 
-  // Core Product State with Immediate Authentic Fallback
-  const [products, setProducts] = useState(DEFAULT_PRODUCTS);
-  const [selectedProduct, setSelectedProduct] = useState(() => {
-    return resolveProduct(DEFAULT_PRODUCTS, slug, searchParams) || DEFAULT_PRODUCTS[1] || DEFAULT_PRODUCTS[0];
-  });
+  // Core Product State loaded dynamically from database
+  const [products, setProducts] = useState([]);
+  const [selectedProduct, setSelectedProduct] = useState(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
 
@@ -160,26 +159,9 @@ export default function ProductDetail() {
 
   /**
    * 1. Primary Product Loader
-   * Immediately resolves product from defaults/cache so user NEVER sees a network error card.
-   * Then silently fetches live database updates in background.
+   * Loads product directly from database API with zero default price fallbacks.
    */
   useEffect(() => {
-    // 1. Immediately ensure active product matches current URL path without blocking
-    if (slug) {
-      const immediateMatch = (products.length > 0 ? products : DEFAULT_PRODUCTS).find(p => p.slug === slug) ||
-                             DEFAULT_PRODUCTS.find(p => p.slug === slug);
-      if (immediateMatch && (!selectedProduct || selectedProduct.slug !== slug)) {
-        setSelectedProduct(immediateMatch);
-        setActiveImageIndex(0);
-      }
-    } else {
-      const immediateMatch = resolveProduct(products.length > 0 ? products : DEFAULT_PRODUCTS, null, searchParams);
-      if (immediateMatch && (!selectedProduct || selectedProduct.id !== immediateMatch.id)) {
-        setSelectedProduct(immediateMatch);
-        setActiveImageIndex(0);
-      }
-    }
-
     // Cancel any previous in-flight product request
     if (activeControllerRef.current) {
       activeControllerRef.current.abort();
@@ -187,12 +169,13 @@ export default function ProductDetail() {
 
     const controller = new AbortController();
     activeControllerRef.current = controller;
+    setLoading(true);
     setNotFound(false);
 
     async function fetchProductData() {
       try {
         if (slug) {
-          // Direct product lookup by slug from server
+          // Direct product lookup by slug from server database
           const res = await api.get(`/products/${encodeURIComponent(slug)}`, {
             signal: controller.signal
           });
@@ -210,33 +193,23 @@ export default function ProductDetail() {
               setProducts([res.product]);
             }
           } else {
-            // Check default products before flagging not found
-            const fallbackMatch = DEFAULT_PRODUCTS.find(p => p.slug === slug);
-            if (fallbackMatch) {
-              setSelectedProduct(fallbackMatch);
-            } else {
-              setNotFound(true);
-            }
+            setNotFound(true);
           }
         } else {
-          // Collection-based fallback for /products, /products?pack=3, /products?id=1
+          // Collection-based lookup for /products, /products?pack=3, /products?id=1
           const res = await api.get('/products?full=true', {
             signal: controller.signal
           });
 
           if (res?.success && res.products?.length > 0) {
             setProducts(res.products);
-            const resolved = resolveProduct(res.products, null, searchParams);
+            const resolved = resolveProduct(res.products, null, searchParams) || res.products[0];
             if (resolved) {
               setSelectedProduct(resolved);
               setActiveImageIndex(0);
             }
           } else {
-            // Keep default products active
-            const resolved = resolveProduct(DEFAULT_PRODUCTS, null, searchParams);
-            if (resolved) {
-              setSelectedProduct(resolved);
-            }
+            setNotFound(true);
           }
         }
       } catch (err) {
@@ -244,17 +217,8 @@ export default function ProductDetail() {
           return;
         }
 
-        // On network error or server hiccup, gracefully keep the authentic product active
-        const fallbackMatch = resolveProduct(DEFAULT_PRODUCTS, slug, searchParams);
-        if (fallbackMatch) {
-          setSelectedProduct(prev => prev || fallbackMatch);
-          console.warn('Product API note (serving local catalog):', err.message);
-        } else if (err.message && err.message.includes('404')) {
-          setNotFound(true);
-        } else {
-          setSelectedProduct(prev => prev || DEFAULT_PRODUCTS[1] || DEFAULT_PRODUCTS[0]);
-          console.warn('Product API error handled gracefully:', err.message);
-        }
+        console.error('[Product API Error]', err.message);
+        setNotFound(true);
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
@@ -267,14 +231,14 @@ export default function ProductDetail() {
     return () => {
       controller.abort();
     };
-  }, [slug, retryKey]);
+  }, [slug, searchParams, retryKey]);
 
   /**
    * 2. Synchronize selected variant when query params change while on fallback route (/products?pack=...)
    */
   useEffect(() => {
-    if (!slug) {
-      const targetProd = resolveProduct(products && products.length > 0 ? products : DEFAULT_PRODUCTS, null, searchParams);
+    if (!slug && products.length > 0) {
+      const targetProd = resolveProduct(products, null, searchParams);
       if (targetProd && targetProd.id !== selectedProduct?.id) {
         setSelectedProduct(targetProd);
         setActiveImageIndex(0);
@@ -396,26 +360,15 @@ export default function ProductDetail() {
     }
   }, [navigate, selectedProduct?.id]);
 
-  const currentProduct = selectedProduct || resolveProduct(DEFAULT_PRODUCTS, slug, searchParams) || DEFAULT_PRODUCTS[1] || DEFAULT_PRODUCTS[0];
+  const currentProduct = selectedProduct;
 
-  const handleAddToCart = () => {
-    if (!currentProduct) return;
-    addToCart(currentProduct, quantity, true);
-  };
-
-  const handleBuyNow = () => {
-    if (!currentProduct) return;
-    startBuyNow(currentProduct, quantity);
-    navigate('/checkout', { state: { buyNow: true } });
-  };
-
-  // Loading skeleton screen - only shown if neither server nor fallback product is available
-  if (loading && !currentProduct) {
+  // Loading skeleton screen - shown while product data is fetching from database
+  if (loading || (!currentProduct && !notFound)) {
     return <ProductDetailSkeleton />;
   }
 
-  // Not Found State - only for truly unknown slugs not matching any known product
-  if (notFound && !currentProduct) {
+  // Not Found State - when product is not in database
+  if (notFound || !currentProduct) {
     return (
       <div className="min-h-[60vh] bg-[#FFF5FA] flex flex-col items-center justify-center px-4 py-20 text-center">
         <div className="w-16 h-16 rounded-full bg-brand-softPink flex items-center justify-center mb-4 text-brand-brightPink">
@@ -446,6 +399,17 @@ export default function ProductDetail() {
     );
   }
 
+  const handleAddToCart = () => {
+    if (!currentProduct) return;
+    addToCart(currentProduct, quantity, true);
+  };
+
+  const handleBuyNow = () => {
+    if (!currentProduct) return;
+    startBuyNow(currentProduct, quantity);
+    navigate('/checkout', { state: { buyNow: true } });
+  };
+
   // Curate product gallery with primary product shots, lifestyle photo, how-to-use guide, ingredients, and thermal heat relief timeline
   const productImages = parseProductImages(currentProduct.images);
   const infoImages = [
@@ -464,8 +428,71 @@ export default function ProductDetail() {
     ? Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
     : 0;
 
+  const productSchema = currentProduct ? {
+    '@context': 'https://schema.org/',
+    '@type': 'Product',
+    name: currentProduct.name,
+    image: productImages.map(img => img.startsWith('http') ? img : `https://www.zebaofficial.in${img}`),
+    description: currentProduct.description || 'Ultra-thin, air-activated natural heating pad providing up to 8 hours of soothing, continuous heat therapy for menstrual cramps. 100% natural minerals, drug-free, discreet.',
+    sku: currentProduct.sku || `ZEBA-HP-${currentProduct.pack_count || 1}PK`,
+    mpn: currentProduct.barcode || `ZBA-00${currentProduct.pack_count || 1}`,
+    brand: {
+      '@type': 'Brand',
+      name: 'ZEBA'
+    },
+    offers: {
+      '@type': 'Offer',
+      url: `https://www.zebaofficial.in/products/${currentProduct.slug || 'zeba-heating-pad-1-pack'}`,
+      priceCurrency: 'INR',
+      price: String(currentPrice),
+      priceValidUntil: '2027-12-31',
+      itemCondition: 'https://schema.org/NewCondition',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: 'ZEBA'
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '0.00',
+          currency: 'INR'
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY'
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 2,
+            maxValue: 5,
+            unitCode: 'DAY'
+          }
+        }
+      }
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: String(currentProduct.rating || reviewStats.average || '4.9'),
+      reviewCount: String(currentProduct.review_count || reviewStats.count || '128')
+    }
+  } : null;
+
   return (
     <div className="bg-[#FFF5FA] py-8 sm:py-12">
+      <SEO
+        title={currentProduct.name}
+        description={`Buy ${currentProduct.name}. Ultra-thin air-activated natural mineral heat therapy providing 8+ hours of menstrual cramp relief. Pan-India Cash on Delivery available.`}
+        canonical={`https://www.zebaofficial.in/products/${currentProduct.slug}`}
+        ogImage={productImages[0]}
+        ogType="product"
+        schema={productSchema}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
         {/* Product Hero Top Grid */}

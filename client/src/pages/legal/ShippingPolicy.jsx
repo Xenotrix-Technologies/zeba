@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStoreSettings } from '../../context/StoreSettingsContext';
+import SEO from '../../components/SEO';
 
 export default function ShippingPolicy() {
   const { settings } = useStoreSettings();
@@ -9,6 +10,11 @@ export default function ShippingPolicy() {
 
   return (
     <div className="bg-[#FFF5FA] py-12 sm:py-16">
+      <SEO
+        title="Shipping & Discreet Delivery Policy | ZEBA Period Care"
+        description="ZEBA ships pan-India in 100% plain, unmarked discreet packaging. Learn about shipping rates, courier tracking milestones, and delivery timelines."
+        canonical="https://www.zebaofficial.in/shipping-policy"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 sm:p-12 rounded-3xl border border-brand-primaryPink/25 shadow-sm space-y-6 text-brand-darkPurple text-xs sm:text-sm leading-relaxed">
         <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-deepPurple">
           Shipping & Delivery Policy

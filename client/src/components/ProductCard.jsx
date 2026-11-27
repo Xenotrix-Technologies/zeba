@@ -120,13 +120,17 @@ export default function ProductCard({ product, isFeatured = false }) {
         {/* Pricing & CTAs */}
         <div className="pt-4 border-t border-brand-pink/15 space-y-3">
           <div className="flex items-baseline space-x-2">
-            <span className="font-display font-black text-2xl text-brand-deepPurple">
-              ₹{parseFloat(product.price).toFixed(0)}
-            </span>
-            {isOriginalPriceActive && (
+            {currentPrice > 0 ? (
+              <span className="font-display font-black text-2xl text-brand-deepPurple">
+                ₹{currentPrice.toFixed(0)}
+              </span>
+            ) : (
+              <span className="h-8 w-24 bg-brand-softPink/60 animate-pulse rounded-lg inline-block" />
+            )}
+            {isOriginalPriceActive && originalPrice > 0 && (
               <>
                 <span className="text-sm text-slate-400 line-through">
-                  ₹{parseFloat(product.original_price).toFixed(0)}
+                  ₹{originalPrice.toFixed(0)}
                 </span>
                 <span className="text-[11px] font-extrabold text-brand-deepPink bg-brand-softPink px-2 py-0.5 rounded-md border border-brand-primaryPink/30">
                   {discountPercent}% OFF

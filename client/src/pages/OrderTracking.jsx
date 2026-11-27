@@ -16,6 +16,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 import api from '../services/api';
 import { useStoreSettings } from '../context/StoreSettingsContext';
 import { getProductMainImage } from '../utils/imageUtils';
+import SEO from '../components/SEO';
 
 const STATUS_STEPS = [
   { key: 'confirmed', label: 'Order Confirmed', description: 'Order received & verified with 100% natural stock' },
@@ -96,6 +97,7 @@ export default function OrderTracking() {
 
   return (
     <div className="bg-[#FFF5FA] min-h-[85vh] py-12 sm:py-16">
+      <SEO title="Track Your Order" noindex={true} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
         {/* Header */}

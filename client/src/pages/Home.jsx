@@ -23,9 +23,9 @@ import {
 import api from '../services/api';
 import ProductCard from '../components/ProductCard';
 import WhatsAppIcon from '../components/WhatsAppIcon';
+import SEO from '../components/SEO';
 import { AmazonIcon, FlipkartIcon, AMAZON_URL, FLIPKART_URL } from '../components/MarketplaceButtons';
 import { useStoreSettings } from '../context/StoreSettingsContext';
-import { DEFAULT_PRODUCTS } from '../utils/defaultProducts';
 
 const DEFAULT_TIMELINE = [
   {
@@ -205,13 +205,13 @@ const DEFAULT_FAQS = [
 
 export default function Home() {
   const { settings, getWhatsAppUrl } = useStoreSettings();
-  const [products, setProducts] = useState(DEFAULT_PRODUCTS);
+  const [products, setProducts] = useState([]);
   const [timelineStages, setTimelineStages] = useState(DEFAULT_TIMELINE);
   const [howToUseSteps, setHowToUseSteps] = useState(DEFAULT_STEPS);
   const [naturalIngredients, setNaturalIngredients] = useState(DEFAULT_INGREDIENTS);
   const [faqs, setFaqs] = useState(DEFAULT_FAQS);
   const [reviews, setReviews] = useState(DEFAULT_REVIEWS);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [activeTimelineIdx, setActiveTimelineIdx] = useState(1);
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
   const [helpfulVotes, setHelpfulVotes] = useState({});
@@ -305,8 +305,26 @@ export default function Home() {
     return () => controller.abort();
   }, []);
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(f => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a
+      }
+    }))
+  };
+
   return (
     <div className="min-h-screen bg-[#FFF5FA] text-[#38283D] relative selection:bg-brand-pink selection:text-white">
+      <SEO
+        title="Periods Pain Relief Heating Pad - 100% Safe Natural Heat"
+        description="Soothe menstrual cramps in minutes with ZEBA air-activated heating pads. 100% natural minerals, discreet, 8-hour soothing warmth. Order online with Pan-India COD."
+        schema={faqSchema}
+      />
       {/* Full Landing Page Lifestyle Background Photo */}
       <div 
         className="fixed inset-0 pointer-events-none -z-10 bg-cover bg-center bg-no-repeat opacity-[0.22] transition-opacity duration-700"

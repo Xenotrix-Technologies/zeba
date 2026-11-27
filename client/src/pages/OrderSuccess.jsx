@@ -15,6 +15,7 @@ import api from '../services/api';
 import { useStoreSettings } from '../context/StoreSettingsContext';
 import { getProductMainImage } from '../utils/imageUtils';
 import { trackPurchase } from '../utils/metaPixel';
+import SEO from '../components/SEO';
 
 const STATUS_STEPS = [
   { key: 'confirmed', label: 'Order Confirmed' },
@@ -90,6 +91,7 @@ export default function OrderSuccess() {
 
   return (
     <div className="bg-[#FFF5FA] py-12 sm:py-20 min-h-[85vh]">
+      <SEO title="Order Confirmed" noindex={true} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="bg-white rounded-3xl p-6 sm:p-12 border border-brand-primaryPink/30 shadow-xl text-center space-y-8">
