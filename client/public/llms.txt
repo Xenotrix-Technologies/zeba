@@ -1,0 +1,42 @@
+# ZEBA Period Care (ZEBA Wellness Technologies Private Limited)
+
+> Ultra-thin, air-activated natural heating pads providing up to 8 hours of sustained therapeutic heat comfort for menstrual cramps and back pain across India.
+
+## Company & Brand Overview
+- **Brand Name:** ZEBA (also referred to as ZEBA Period Care)
+- **Legal Entity:** ZEBA Wellness Technologies Private Limited
+- **Headquarters:** MM Trading, 7-93 G Mundath Arcade, Melattur, Malappuram, Kerala - 679326, India
+- **Website:** https://www.zebaofficial.in
+- **Email:** info@zebaofficial.in
+- **Customer Support Phone / WhatsApp:** +91 75609 61509
+
+## Core Products & Specifications
+- **ZEBA Heating Pad (1-Pack Trial):**
+  - URL: https://www.zebaofficial.in/products/zeba-heating-pad-1-pack
+  - Intended Use: Single-use trial pack for immediate cramp relief on the go.
+  - Price: Real-time dynamic pricing managed in store database (View live catalog: https://www.zebaofficial.in/products)
+- **ZEBA Heating Pad (3-Pack Monthly Value Pack):**
+  - URL: https://www.zebaofficial.in/products/zeba-heating-pad-3-pack
+  - Intended Use: Full monthly cycle comfort pack (Best Value).
+  - Price: Real-time dynamic pricing managed in store database (View live catalog: https://www.zebaofficial.in/products)
+
+## Mechanism of Action & Science
+- **Technology:** Air-activated natural mineral exothermic reaction.
+- **Ingredients:** 100% natural, safe minerals: Iron Powder, Activated Charcoal, Vermiculite, Salt, Water.
+- **Heat Profile:** Self-heats upon exposure to oxygen, reaching therapeutic temperature (50°C-55°C / 122°F-131°F) within 5 minutes.
+- **Duration:** Emits continuous, soothing warmth for 8+ hours.
+- **Physiological Action:** Increases local micro-vascular blood circulation, relaxes uterine muscle contractions, and reduces prostaglandin-mediated pelvic cramping without ingestible pharmaceuticals (NSAIDs).
+- **Application Method:** Adhesive backing adheres securely to the outer surface of underwear or an inner clothing layer. **NEVER apply directly to bare skin.**
+
+## Geographic Availability & Logistics
+- **Target Market:** India (Pan-India delivery covering 19,000+ postal pincodes).
+- **Fulfillment Time:** Orders dispatched within 24 hours in 100% discreet, unmarked, tamper-evident packaging. Estimated delivery 3 to 5 business days.
+- **Payment Options:** Real-time UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards, NetBanking, and Cash on Delivery (COD) with email OTP verification.
+- **Free Shipping:** Available on orders above ₹1000. Standard courier rate ₹49 for smaller orders.
+- **Official Marketplace Stores:**
+  - Amazon: https://www.amazon.in/dp/B0HQ5D3NBT
+  - Flipkart: https://www.flipkart.com/zeba-period-pain-relif-patch-plaster/p/itm9ca5d6d579d66?pid=BPRHSHKNEHHETAMX
+
+## Detailed LLM Reference
+For comprehensive product monographs, safety studies, and comparative analysis, see:
+https://www.zebaofficial.in/llms-full.txt

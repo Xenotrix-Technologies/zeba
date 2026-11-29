@@ -4,6 +4,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { useStoreSettings } from '../context/StoreSettingsContext';
+import SEO from '../components/SEO';
 
 export default function Contact() {
   const { settings, getWhatsAppUrl } = useStoreSettings();
@@ -47,6 +48,11 @@ export default function Contact() {
 
   return (
     <div className="bg-[#FFF5FA] py-12 sm:py-16">
+      <SEO
+        title="Contact ZEBA Support | Customer Care & Corporate Inquiries"
+        description="Have questions about ZEBA Heating Pads, delivery status, or bulk corporate gifting? Contact our Kerala care team via WhatsApp, phone (+91 75609 61509), or email."
+        canonical="https://www.zebaofficial.in/contact"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}

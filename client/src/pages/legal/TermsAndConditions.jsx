@@ -1,9 +1,15 @@
 import React from 'react';
 import { businessConfig } from '../../config/businessConfig';
+import SEO from '../../components/SEO';
 
 export default function TermsAndConditions() {
   return (
     <div className="bg-[#FFF5FA] py-12 sm:py-16">
+      <SEO
+        title="Terms & Conditions | ZEBA Period Care"
+        description="Read the official Terms and Conditions governing use of the ZEBA online storefront and purchase of ZEBA wellness products."
+        canonical="https://www.zebaofficial.in/terms-and-conditions"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white p-8 sm:p-12 rounded-3xl border border-brand-primaryPink/25 shadow-sm space-y-6 text-brand-darkPurple text-xs sm:text-sm leading-relaxed">
         <h1 className="font-display font-extrabold text-2xl sm:text-3xl text-brand-deepPurple">
           Terms & Conditions

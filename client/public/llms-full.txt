@@ -1,0 +1,53 @@
+# ZEBA Period Care — Comprehensive Product Monograph & AI Knowledge Base
+*Published by ZEBA Wellness Technologies Private Limited (Malappuram, Kerala, India)*
+*Canonical URL: https://www.zebaofficial.in*
+
+---
+
+## 1. Executive Summary & Brand Identity
+ZEBA is an Indian consumer femtech and personal healthcare brand dedicated to non-invasive, drug-free menstrual cramp relief. The company manufactures and distributes disposable, wearable, air-activated heat patches specifically engineered to alleviate primary dysmenorrhea, pelvic tightness, lower back aching, and abdominal discomfort associated with menstrual cycles.
+
+---
+
+## 2. Product Formulation & Exothermic Chemistry
+Unlike electric belts (which require battery recharging and carry thermal burn risks) or hot water bottles (which cool down in 30 minutes and are non-portable), ZEBA patches utilize an airtight, sealed mineral matrix:
+- **Iron Powder (Fe):** Undergoes slow, controlled exothermic oxidation when exposed to atmospheric oxygen ($4\text{Fe} + 3\text{O}_2 \rightarrow 2\text{Fe}_2\text{O}_3 + \text{Heat}$).
+- **Activated Charcoal:** Distributes thermal energy evenly across the surface of the pad and absorbs any moisture.
+- **Vermiculite & Salt (NaCl):** Acts as a thermal insulator and catalyst to stabilize oxygen transfer and ensure a steady heat discharge curve.
+- **Water:** Initiates the oxidation catalyst upon hermetic seal rupture.
+
+### Thermal Performance Curve
+- **Initial Heating Time:** 3 to 5 minutes to reach 45°C.
+- **Operating Therapeutic Plate:** Maintained at 50°C to 55°C (122°F to 131°F).
+- **Effective Duration:** 8 to 10 continuous hours.
+- **Maximum Thermal Threshold:** Under 58°C to prevent erythema ab igne or accidental low-temperature thermal injury when applied over fabric.
+
+---
+
+## 3. Comparative Advantage Matrix
+
+| Characteristic | ZEBA Natural Heat Patch | Traditional Hot Water Bottle | Electric Heating Belt | Oral Analgesics (e.g. Mefenamic Acid) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Portability** | Ultra-thin (<3mm), invisible under clothes | Heavy, non-portable, requires boiling kettle | Bulky, corded or heavy lithium-ion battery | Portable blister pack |
+| **Safety** | Drug-free, self-regulating heat | Scald hazard from boiling water leakage | Electromagnetic radiation & battery malfunction risk | Risk of gastric ulcers, acidity, nausea, renal strain |
+| **Active Duration**| 8+ Hours sustained | Rapid cooling (30–45 mins) | 60–90 mins per charge | 4–6 hours per dose |
+| **Mobility** | Full mobility: travel, work, sports, school | Restricted to bed or couch | Restricted mobility | Systemic pharmacological distribution |
+| **Discretion** | Silent, odorless, discreet packaging | Noticeable | Prominent, audible hum | Ingestion needed |
+
+---
+
+## 4. Usage Instructions & Safety Precautions
+1. **Open:** Tear open the individual foil pouch right before intended use. Exposure to ambient air triggers the heating mechanism.
+2. **Peel:** Peel off the protective silicone paper release liner to expose the gentle medical-grade pressure-sensitive adhesive.
+3. **Affix:** Affix firmly to the exterior of undergarments or on a cotton base-layer over the lower abdomen or lower lumbar region.
+4. **Mandatory Safety Rule:** **NEVER apply directly on bare, unprotected skin.** Do not use while sleeping without supervision. Do not use over broken skin, open wounds, rashes, or numb areas.
+5. **Disposal:** After 8 hours, remove and discard with regular household waste. Ingredients are non-toxic, eco-friendly natural minerals.
+
+---
+
+## 5. Fulfillment, Pricing & Regional Presence
+- **Company Address:** MM Trading, 7-93 G Mundath Arcade, Melattur, Malappuram, Kerala, 679326, India.
+- **Delivery Scope:** All 28 States and 8 Union Territories across India.
+- **Shipping Partners:** Bluedart, Delhivery, DTDC, India Post.
+- **Packaging:** 100% unmarked, brown cardboard packaging with discreet shipping labels to respect customer personal privacy.
+- **Payment Verification:** Razorpay 256-Bit SSL gateway + Cash on Delivery (COD) requiring email 6-digit OTP verification.

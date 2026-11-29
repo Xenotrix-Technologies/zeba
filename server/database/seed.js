@@ -265,7 +265,7 @@ export async function seedDatabase() {
         currency: '₹',
         currencyCode: 'INR',
         freeShippingThreshold: 1000,
-        standardShippingFee: 49,
+        standardShippingFee: 100,
         codAvailable: true,
         codFee: 0,
         estimatedDeliveryDays: '3 - 5 business days',

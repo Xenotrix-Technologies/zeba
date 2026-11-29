@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Trash2, Plus, Minus, ArrowRight, ShieldCheck, Truck, Sparkles } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import SEO from '../components/SEO';
 
 export default function CartPage() {
   const {
@@ -30,6 +31,7 @@ export default function CartPage() {
   if (cart.length === 0) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-6">
+        <SEO title="Shopping Bag" noindex={true} />
         <div className="w-20 h-20 rounded-full bg-brand-softPink text-brand-brightPink flex items-center justify-center mx-auto shadow-inner border border-brand-primaryPink/25">
           <ShoppingBag className="w-10 h-10" />
         </div>
@@ -50,6 +52,7 @@ export default function CartPage() {
 
   return (
     <div className="bg-[#FFF5FA] py-10 sm:py-14">
+      <SEO title="Shopping Bag" noindex={true} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="flex items-center justify-between mb-8">
