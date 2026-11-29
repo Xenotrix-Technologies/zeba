@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import StickyMobileBar from './components/StickyMobileBar';
 import { trackPageView } from './utils/metaPixel';
+import { Analytics } from '@vercel/analytics/react';
 
 // Public Storefront Pages (Home loaded eagerly for immediate LCP, others lazy-loaded)
 import Home from './pages/Home';
@@ -76,6 +77,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <MetaPixelRouteTracker />
+      <Analytics />
       <Routes>
         {/* Public Storefront Routes */}
         <Route element={<StorefrontLayout />}>
