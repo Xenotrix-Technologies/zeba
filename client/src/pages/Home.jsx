@@ -338,16 +338,19 @@ export default function Home() {
       
       {/* 1. HERO SECTION (Product-Focused Burgundy Banner) */}
       <section className="relative isolate overflow-hidden pt-14 pb-16 md:pt-20 md:pb-24 min-h-[520px] md:min-h-[600px] flex items-center bg-[#2E000B]">
-        {/* Hero Banner Image */}
-        <img 
-          src="/images/Landing%20page%201.png"
-          alt="ZEBA Periods Pain Relief Heating Pad Banner"
-          width="1672"
-          height="941"
-          fetchpriority="high"
-          decoding="async"
-          className="absolute inset-0 w-full h-full object-cover object-center -z-10 pointer-events-none"
-        />
+        {/* Hero Banner Image (Mobile & Desktop) */}
+        <picture className="absolute inset-0 w-full h-full -z-10 pointer-events-none">
+          <source media="(max-width: 640px)" srcSet="/images/Landingpage_sm.png" type="image/png" />
+          <img 
+            src="/images/Landing%20page%201.png"
+            alt="ZEBA Periods Pain Relief Heating Pad Banner"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-center"
+          />
+        </picture>
         {/* Burgundy Gradient Scrim: Rich dark contrast on left/mobile for text legibility, clear on center-right to showcase packaging */}
         <div 
           className="absolute inset-0 bg-[#240009]/65 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#240009]/92 sm:via-[#3B0010]/68 sm:to-[#240009]/15 -z-10 pointer-events-none"

@@ -122,8 +122,9 @@
     }
     </script>
 
-    <!-- Preload Critical LCP Hero Banner Image -->
-    <link rel="preload" as="image" href="/images/Landing%20page%201.png" type="image/png" fetchpriority="high" />
+    <!-- Preload Critical LCP Hero Banner Image (Mobile & Desktop) -->
+    <link rel="preload" as="image" href="/images/Landingpage_sm.png" media="(max-width: 640px)" type="image/png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/Landing%20page%201.png" media="(min-width: 641px)" type="image/png" fetchpriority="high" />
     <link rel="preload" as="image" href="/images/zeba-logo.png" type="image/png" />
 
     <!-- Google Fonts Optimization: Preconnect & Asynchronous Non-blocking Load for Lora and Cinzel -->
