@@ -104,14 +104,14 @@ export default function CustomerAccount() {
       case 'confirmed':
         return 'bg-teal-50 text-teal-700 border-teal-200';
       case 'cancelled':
-        return 'bg-rose-50 text-rose-700 border-rose-200';
+        return 'bg-burgundy-50 text-burgundy-700 border-burgundy-200';
       default:
         return 'bg-amber-50 text-amber-700 border-amber-200';
     }
   };
 
   return (
-    <div className="bg-[#FFF5FA] py-10 sm:py-14 min-h-screen">
+    <div className="bg-[#FDF7F8] py-10 sm:py-14 min-h-screen">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         
         {/* Profile Welcome Header */}
@@ -144,7 +144,7 @@ export default function CustomerAccount() {
             </Link>
             <button
               onClick={() => { logout(); navigate('/login'); }}
-              className="p-2.5 rounded-xl bg-brand-softPink hover:bg-rose-50 text-[#805A82] hover:text-rose-600 transition-colors border border-brand-primaryPink/20"
+              className="p-2.5 rounded-xl bg-brand-softPink hover:bg-burgundy-50 text-[#805A82] hover:text-burgundy-600 transition-colors border border-brand-primaryPink/20"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -253,16 +253,16 @@ export default function CustomerAccount() {
 
                     {/* Cancellation details if cancelled */}
                     {ord.status === 'cancelled' && (
-                      <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1">
-                        <div className="flex items-center space-x-1.5 font-bold text-rose-800">
-                          <XCircle className="w-3.5 h-3.5 text-rose-600" />
+                      <div className="p-3.5 rounded-2xl bg-burgundy-50 border border-burgundy-200 text-xs text-burgundy-900 space-y-1">
+                        <div className="flex items-center space-x-1.5 font-bold text-burgundy-800">
+                          <XCircle className="w-3.5 h-3.5 text-burgundy-600" />
                           <span>Order Cancelled</span>
                         </div>
                         {ord.cancellation_reason && (
-                          <p className="text-rose-700">Reason: {ord.cancellation_reason}</p>
+                          <p className="text-burgundy-700">Reason: {ord.cancellation_reason}</p>
                         )}
                         {ord.payment_status === 'paid' && (
-                          <p className="text-rose-600 text-[11px] font-semibold">Refund Status: {ord.refund_status || 'REQUESTED'}</p>
+                          <p className="text-burgundy-600 text-[11px] font-semibold">Refund Status: {ord.refund_status || 'REQUESTED'}</p>
                         )}
                       </div>
                     )}
@@ -305,7 +305,7 @@ export default function CustomerAccount() {
                         {isEligibleForCancel && (
                           <button
                             onClick={() => setCancelModalOrder(ord)}
-                            className="text-xs font-semibold text-rose-600 hover:text-rose-800 hover:underline transition-colors"
+                            className="text-xs font-semibold text-burgundy-600 hover:text-burgundy-800 hover:underline transition-colors"
                           >
                             Cancel Order
                           </button>
@@ -326,8 +326,8 @@ export default function CustomerAccount() {
       {cancelModalOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-deepPurple/60 backdrop-blur-sm p-4">
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full border border-brand-primaryPink/30 shadow-2xl space-y-4">
-            <div className="flex items-center space-x-3 text-rose-600">
-              <div className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center border border-rose-200">
+            <div className="flex items-center space-x-3 text-burgundy-600">
+              <div className="w-10 h-10 rounded-2xl bg-burgundy-50 flex items-center justify-center border border-burgundy-200">
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
@@ -363,7 +363,7 @@ export default function CustomerAccount() {
                 type="button"
                 onClick={handleConfirmCancel}
                 disabled={cancellingOrderId === cancelModalOrder.id}
-                className="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-md shadow-rose-600/20 transition-all disabled:opacity-50"
+                className="flex-1 py-2.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-bold shadow-md shadow-burgundy-600/20 transition-all disabled:opacity-50"
               >
                 {cancellingOrderId === cancelModalOrder.id ? 'Cancelling...' : 'Confirm Cancel'}
               </button>

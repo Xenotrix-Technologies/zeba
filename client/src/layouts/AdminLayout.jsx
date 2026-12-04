@@ -31,7 +31,7 @@ export default function AdminLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FFF5FA] text-brand-deepPurple">
+      <div className="min-h-screen flex items-center justify-center bg-[#FDF7F8] text-brand-deepPurple">
         <div className="w-10 h-10 border-4 border-brand-brightPink border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -56,7 +56,7 @@ export default function AdminLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF5FA] text-brand-darkPurple flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#FDF7F8] text-brand-darkPurple flex flex-col md:flex-row">
       
       {/* Mobile Top Header */}
       <div className="md:hidden sticky top-0 z-30 flex items-center justify-between p-4 bg-[#5F3F68] border-b border-white/10 text-white shadow-md">
@@ -118,7 +118,7 @@ export default function AdminLayout() {
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all ${
                     isActive
                       ? 'bg-gradient-to-r from-brand-brightPink to-brand-deepPink text-white shadow-lg shadow-brand-pink/30'
-                      : 'text-pink-100/80 hover:bg-white/10 hover:text-white'
+                      : 'text-burgundy-100/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center space-x-3">
@@ -140,13 +140,13 @@ export default function AdminLayout() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold text-white truncate">{admin?.username || 'Admin'}</p>
-              <p className="text-[10px] text-pink-200/70 truncate">{admin?.email}</p>
+              <p className="text-[10px] text-burgundy-200/70 truncate">{admin?.email}</p>
             </div>
           </div>
 
           <button
             onClick={handleLogout}
-            className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-rose-900/40 hover:text-rose-200 text-pink-100 text-xs font-bold flex items-center justify-center space-x-2 transition-colors border border-white/10"
+            className="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-burgundy-900/40 hover:text-burgundy-200 text-burgundy-100 text-xs font-bold flex items-center justify-center space-x-2 transition-colors border border-white/10"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
@@ -156,7 +156,7 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 bg-[#FFF5FA] p-4 sm:p-8">
+      <main className="flex-1 min-w-0 bg-[#FDF7F8] p-4 sm:p-8">
         <Suspense fallback={<AdminPageLoader />}>
           <Outlet />
         </Suspense>

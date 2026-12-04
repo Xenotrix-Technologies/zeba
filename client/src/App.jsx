@@ -140,7 +140,7 @@ export default function App() {
         <Route
           path="*"
           element={
-            <div className="min-h-screen bg-[#FFF5FA] flex flex-col items-center justify-center p-4 text-center">
+            <div className="min-h-screen bg-[#FDF7F8] flex flex-col items-center justify-center p-4 text-center">
               <h1 className="font-display font-black text-4xl text-brand-deepPurple">404 - Page Not Found</h1>
               <p className="text-xs text-[#805A82] mt-2">The page you are looking for does not exist.</p>
               <Link

@@ -446,7 +446,7 @@ export default function AdminSettings() {
                 type="button"
                 onClick={() => setShippingForm({ ...shippingForm, codAvailable: !shippingForm.codAvailable })}
                 className={`px-3 py-1 rounded-xl text-xs font-bold transition-colors ${
-                  shippingForm.codAvailable ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                  shippingForm.codAvailable ? 'bg-emerald-100 text-emerald-800' : 'bg-burgundy-100 text-burgundy-800'
                 }`}
               >
                 {shippingForm.codAvailable ? '✓ Enabled' : '✕ Disabled'}

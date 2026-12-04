@@ -182,7 +182,7 @@ export default function CustomerAuthModal({
           <h2 className="font-display font-bold text-base sm:text-lg text-white leading-tight">
             {activeTab === 'register' ? 'Track Your Order in Real-Time' : 'Sign In to Your Account'}
           </h2>
-          <p className="text-[11px] text-pink-100/90 leading-tight mt-0.5">
+          <p className="text-[11px] text-burgundy-100/90 leading-tight mt-0.5">
             {activeTab === 'register'
               ? 'Create a password to get live GPS tracking & delivery alerts.'
               : 'Sign in to sync this order with your ZEBA history.'}
@@ -218,7 +218,7 @@ export default function CustomerAuthModal({
 
           {/* Error Message */}
           {errorMsg && (
-            <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-medium leading-tight">
+            <div className="p-2.5 rounded-xl bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-[11px] font-medium leading-tight">
               <div>{errorMsg}</div>
               {errorMsg.toLowerCase().includes('already exists') && activeTab === 'register' && (
                 <button

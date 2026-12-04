@@ -966,7 +966,7 @@ export default function OrderInvoiceModal({
                 {pb.barcode_image ? (
                   <span className="text-[9px] bg-white/20 text-white px-1.5 py-0.5 rounded font-bold">Image</span>
                 ) : (
-                  <span className="text-[9px] bg-rose-100 text-rose-700 px-1 py-0.5 rounded">No Image</span>
+                  <span className="text-[9px] bg-burgundy-100 text-burgundy-700 px-1 py-0.5 rounded">No Image</span>
                 )}
               </button>
             ))}

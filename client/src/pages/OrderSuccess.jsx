@@ -90,7 +90,7 @@ export default function OrderSuccess() {
   const currentStepIdx = order ? getStepIndex(order.status) : 0;
 
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-20 min-h-[85vh]">
+    <div className="bg-[#FDF7F8] py-12 sm:py-20 min-h-[85vh]">
       <SEO title="Order Confirmed" noindex={true} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -161,7 +161,7 @@ export default function OrderSuccess() {
 
           {/* Order Details Pill */}
           {!loading && order && (
-            <div className="bg-[#FFF5FA] rounded-2xl p-6 border border-brand-primaryPink/25 text-left space-y-4 text-xs text-brand-darkPurple">
+            <div className="bg-[#FDF7F8] rounded-2xl p-6 border border-brand-primaryPink/25 text-left space-y-4 text-xs text-brand-darkPurple">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-brand-primaryPink/20 gap-2">
                 <div>
                   <span className="text-[#805A82] font-semibold block">Order Reference:</span>

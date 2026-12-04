@@ -4,7 +4,7 @@ import SEO from '../../components/SEO';
 
 export default function RefundPolicy() {
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] py-12 sm:py-16">
       <SEO
         title="Refund & Return Policy | ZEBA Period Care"
         description="Review ZEBA's return, replacement, and refund policies for intimate healthcare and air-activated menstrual heating pad products."

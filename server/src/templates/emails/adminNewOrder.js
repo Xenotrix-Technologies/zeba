@@ -39,7 +39,7 @@ export function renderAdminNewOrderEmail({ order, razorpayPaymentId, razorpayOrd
         </div>
         <div style="text-align: right;">
           <span style="color: #CBD5E0; font-size: 12px;">Qty: ${qty}</span><br>
-          <strong style="color: #FF2D78; font-size: 13px;">&#8377;${price}</strong>
+          <strong style="color: #800020; font-size: 13px;">&#8377;${price}</strong>
         </div>
       </div>
     `;
@@ -63,9 +63,9 @@ export function renderAdminNewOrderEmail({ order, razorpayPaymentId, razorpayOrd
           
           <!-- Header Banner -->
           <tr>
-            <td style="background: linear-gradient(135deg, #172A6B 0%, #0E1B4D 100%); padding: 28px 24px; text-align: center; border-bottom: 2px solid #FF2D78;">
-              <div style="display: inline-block; padding: 4px 14px; background-color: rgba(255, 45, 120, 0.2); border-radius: 20px; margin-bottom: 10px; border: 1px solid rgba(255, 45, 120, 0.4);">
-                <span style="font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #FF2D78;">🚨 NEW STORE ORDER</span>
+            <td style="background: linear-gradient(135deg, #172A6B 0%, #0E1B4D 100%); padding: 28px 24px; text-align: center; border-bottom: 2px solid #800020;">
+              <div style="display: inline-block; padding: 4px 14px; background-color: rgba(128, 0, 32, 0.2); border-radius: 20px; margin-bottom: 10px; border: 1px solid rgba(128, 0, 32, 0.4);">
+                <span style="font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #800020;">🚨 NEW STORE ORDER</span>
               </div>
               <h1 style="margin: 0; font-size: 24px; font-weight: 800; color: #E5C06E; letter-spacing: 1px;">New Customer Order Placed</h1>
               <p style="margin: 6px 0 0 0; font-size: 13px; color: #CBD5E0;">${brandName} Fulfillment System &bull; ${orderDate}</p>
@@ -89,7 +89,7 @@ export function renderAdminNewOrderEmail({ order, razorpayPaymentId, razorpayOrd
 
               <!-- Customer Details -->
               <div style="margin-bottom: 20px;">
-                <h3 style="color: #FF2D78; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; border-bottom: 1px solid #1E3170; padding-bottom: 4px;">
+                <h3 style="color: #800020; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; border-bottom: 1px solid #1E3170; padding-bottom: 4px;">
                   👤 Customer Information
                 </h3>
                 <p style="margin: 0; color: #CBD5E0; font-size: 13px; line-height: 1.6;">
@@ -101,7 +101,7 @@ export function renderAdminNewOrderEmail({ order, razorpayPaymentId, razorpayOrd
 
               <!-- Shipping Address -->
               <div style="margin-bottom: 20px;">
-                <h3 style="color: #FF2D78; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; border-bottom: 1px solid #1E3170; padding-bottom: 4px;">
+                <h3 style="color: #800020; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; border-bottom: 1px solid #1E3170; padding-bottom: 4px;">
                   📍 Delivery Address
                 </h3>
                 <div style="background-color: #10235C; padding: 14px 18px; border-radius: 10px; color: #E2E8F0; font-size: 13px; line-height: 1.5;">
@@ -114,7 +114,7 @@ export function renderAdminNewOrderEmail({ order, razorpayPaymentId, razorpayOrd
 
               <!-- Ordered Products -->
               <div style="margin-bottom: 24px;">
-                <h3 style="color: #FF2D78; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; border-bottom: 1px solid #1E3170; padding-bottom: 4px;">
+                <h3 style="color: #800020; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 8px 0; border-bottom: 1px solid #1E3170; padding-bottom: 4px;">
                   📦 Ordered Items
                 </h3>
                 <div style="background-color: #10235C; padding: 16px 18px; border-radius: 10px;">
@@ -124,7 +124,7 @@ export function renderAdminNewOrderEmail({ order, razorpayPaymentId, razorpayOrd
 
               <!-- Admin Action CTA -->
               <div style="text-align: center; margin: 28px 0 10px 0;">
-                <a href="${adminOrderUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #FF2D78 0%, #D00A52 100%); color: #FFFFFF; text-decoration: none; padding: 14px 34px; border-radius: 12px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 14px rgba(255, 45, 120, 0.4);">
+                <a href="${adminOrderUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #800020 0%, #5C0017 100%); color: #FFFFFF; text-decoration: none; padding: 14px 34px; border-radius: 12px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 14px rgba(128, 0, 32, 0.4);">
                   Open in Admin Portal &amp; Dispatch &rarr;
                 </a>
               </div>

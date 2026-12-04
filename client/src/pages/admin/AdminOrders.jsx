@@ -481,7 +481,7 @@ export default function AdminOrders() {
         ) : (
           <div className={`overflow-x-auto transition-opacity duration-150 ${isUpdating ? 'opacity-70' : 'opacity-100'}`}>
             <table className="w-full text-left text-xs text-brand-darkPurple">
-              <thead className="bg-[#FFF5FA] text-[#805A82] uppercase font-bold text-[10px] tracking-wider border-b border-brand-primaryPink/20">
+              <thead className="bg-[#FDF7F8] text-[#805A82] uppercase font-bold text-[10px] tracking-wider border-b border-brand-primaryPink/20">
                 <tr>
                   <th className="p-4 w-10 text-center">
                     <input
@@ -526,7 +526,7 @@ export default function AdminOrders() {
                         isSelected
                           ? 'bg-brand-softPink/80 hover:bg-brand-softPink'
                           : isPaymentCancelled
-                          ? 'bg-[#FFF1F2] hover:bg-[#FFE4E6] border-l-4 border-l-rose-500'
+                          ? 'bg-[#FDF7F8] hover:bg-[#FBECEE] border-l-4 border-l-burgundy-500'
                           : isProcessing
                           ? 'bg-[#FFE9F2] hover:bg-[#FFDFEE] border-l-4 border-l-brand-brightPink'
                           : isConfirmed
@@ -560,7 +560,7 @@ export default function AdminOrders() {
                             order.payment_status === 'paid'
                               ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                               : isPaymentCancelled
-                              ? 'bg-rose-50 text-rose-800 border border-rose-200 ring-1 ring-rose-200'
+                              ? 'bg-burgundy-50 text-burgundy-800 border border-burgundy-200 ring-1 ring-burgundy-200'
                               : 'bg-amber-50 text-amber-800 border border-amber-200'
                           }`}>
                             {order.payment_status || 'pending'}
@@ -586,7 +586,7 @@ export default function AdminOrders() {
                               : order.status === 'delivered'
                               ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
                               : order.status === 'cancelled'
-                              ? 'bg-rose-50 text-rose-800 border-rose-200'
+                              ? 'bg-burgundy-50 text-burgundy-800 border-burgundy-200'
                               : 'bg-brand-softPink text-brand-deepPurple border-brand-primaryPink/30'
                           }`}
                           title="Click to change order status"

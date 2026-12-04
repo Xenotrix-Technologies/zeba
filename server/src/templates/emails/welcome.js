@@ -8,7 +8,7 @@ export function renderWelcomeEmail({ name, email }) {
 
   const contentHtml = `
     <div style="text-align: center; margin-bottom: 24px;">
-      <div style="display: inline-block; background-color: #FFF0F6; color: #D00A52; padding: 6px 18px; border-radius: 20px; font-weight: 700; font-size: 12px; border: 1px solid #FED7E2; margin-bottom: 10px;">
+      <div style="display: inline-block; background-color: #FBECEE; color: #5C0017; padding: 6px 18px; border-radius: 20px; font-weight: 700; font-size: 12px; border: 1px solid #E8C4CC; margin-bottom: 10px;">
         🌸 Welcome to the ZEBA Family
       </div>
       <h2 style="color: #0E1B4D; font-size: 24px; margin: 8px 0 4px 0; font-weight: 800;">Welcome, ${customerName}!</h2>
@@ -20,8 +20,8 @@ export function renderWelcomeEmail({ name, email }) {
     </p>
 
     <!-- Account Highlights Box -->
-    <div style="background-color: #FFF0F6; border-left: 4px solid #FF2D78; padding: 18px 20px; border-radius: 10px; margin-bottom: 22px;">
-      <p style="margin: 0 0 8px 0; font-weight: 800; color: #D00A52; font-size: 13px;">Your Account Privileges:</p>
+    <div style="background-color: #FBECEE; border-left: 4px solid #800020; padding: 18px 20px; border-radius: 10px; margin-bottom: 22px;">
+      <p style="margin: 0 0 8px 0; font-weight: 800; color: #5C0017; font-size: 13px;">Your Account Privileges:</p>
       <ul style="color: #4A5568; font-size: 13px; margin: 0; padding-left: 20px; line-height: 1.7;">
         <li><strong>Live Order Tracking:</strong> Track delivery &amp; courier milestones in real-time.</li>
         <li><strong>Quick 1-Click Checkout:</strong> Saved addresses for effortless reorders.</li>
@@ -69,7 +69,7 @@ export function renderAdminNewCustomerAlert({ name, email, phone, customerId }) 
 
     <div style="background-color: #F8FAFC; border: 1px solid #E2E8F0; padding: 18px 20px; border-radius: 12px; margin-bottom: 22px; font-size: 13px;">
       <div style="margin-bottom: 8px; color: #4A5568;"><strong style="color: #0E1B4D;">Full Name:</strong> ${customerName}</div>
-      <div style="margin-bottom: 8px; color: #4A5568;"><strong style="color: #0E1B4D;">Email Address:</strong> <a href="mailto:${email}" style="color: #FF2D78;">${email}</a></div>
+      <div style="margin-bottom: 8px; color: #4A5568;"><strong style="color: #0E1B4D;">Email Address:</strong> <a href="mailto:${email}" style="color: #800020;">${email}</a></div>
       <div style="margin-bottom: 8px; color: #4A5568;"><strong style="color: #0E1B4D;">Phone Number:</strong> ${phone || 'Not provided'}</div>
       ${customerId ? `<div style="margin-bottom: 8px; color: #4A5568;"><strong style="color: #0E1B4D;">Customer ID:</strong> #${customerId}</div>` : ''}
       <div style="color: #718096; font-size: 12px;">Registered at: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</div>

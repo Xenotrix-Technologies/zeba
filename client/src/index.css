@@ -4,29 +4,29 @@
 
 @layer base {
   :root {
-    --zeba-pink: #E58BC2;
-    --zeba-bright-pink: #E84FA5;
-    --zeba-deep-pink: #D94696;
+    --zeba-pink: #B85A72;
+    --zeba-bright-pink: #800020;
+    --zeba-deep-pink: #5C0017;
     --zeba-plum: #805A82;
     --zeba-deep-purple: #5F3F68;
     --zeba-dark-purple: #38283D;
     --zeba-dark-text: #38283D;
     --zeba-gold: #D9B62F;
     --zeba-light-gold: #FDF5D6;
-    --zeba-soft-pink: #FFF5FA;
-    --zeba-blush: #FFF5FA;
+    --zeba-soft-pink: #FDF7F8;
+    --zeba-blush: #FDF7F8;
     
     /* Aliases */
     --zeba-navy: #5F3F68;
     --zeba-dark-navy: #38283D;
     --zeba-deep-navy: #4A2F52;
-    --zeba-magenta: #E84FA5;
-    --zeba-deep-magenta: #D94696;
+    --zeba-magenta: #800020;
+    --zeba-deep-magenta: #5C0017;
     --zeba-lavender: #805A82;
   }
 
   body {
-    @apply bg-[#FFF5FA] text-[#38283D] antialiased;
+    @apply bg-[#FDF7F8] text-[#38283D] antialiased;
     font-family: 'Lora', Georgia, serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
@@ -43,7 +43,7 @@
   }
 
   ::selection {
-    background-color: #E84FA5;
+    background-color: #800020;
     color: #FFFFFF;
   }
 }
@@ -61,7 +61,7 @@
 
 .pack-pink-gradient,
 .pack-magenta-gradient {
-  background: linear-gradient(135deg, #E84FA5 0%, #E58BC2 50%, #D94696 100%);
+  background: linear-gradient(135deg, #800020 0%, #A83854 50%, #5C0017 100%);
 }
 
 .pack-gold-gradient {
@@ -81,9 +81,9 @@
 }
 
 .pack-safe-stamp {
-  background: #E84FA5;
+  background: #800020;
   border: 2px solid #FFFFFF;
-  box-shadow: 0 4px 14px rgba(232, 79, 165, 0.35);
+  box-shadow: 0 4px 14px rgba(128, 0, 32, 0.35);
 }
 
 /* Glassmorphism & High-End Card Surfaces */
@@ -98,7 +98,7 @@
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 139, 194, 0.2);
+  border: 1px solid rgba(184, 90, 114, 0.2);
 }
 
 .glass-panel-dark {
@@ -168,14 +168,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF5FA;
+  background: #FDF7F8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #E58BC2;
+  background: #B85A72;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #D94696;
+  background: #5C0017;
 }

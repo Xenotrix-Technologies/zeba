@@ -48,7 +48,7 @@ export default function RazorpayModal({
           </h3>
           
           <div className="mt-4 inline-block bg-white/10 px-4 py-1.5 rounded-full border border-white/20">
-            <span className="text-xs text-pink-100">Amount to Pay: </span>
+            <span className="text-xs text-burgundy-100">Amount to Pay: </span>
             <span className="font-display font-black text-brand-gold text-base ml-1">
               ₹{(orderData.amount / 100).toFixed(2)}
             </span>
@@ -57,7 +57,7 @@ export default function RazorpayModal({
 
         {/* Modal Body */}
         <div className="p-6 space-y-5 bg-white">
-          <div className="bg-[#FFF5FA] p-4 rounded-2xl border border-brand-pink/25 text-xs text-brand-darkPurple space-y-2">
+          <div className="bg-[#FDF7F8] p-4 rounded-2xl border border-brand-pink/25 text-xs text-brand-darkPurple space-y-2">
             <div className="flex items-center justify-between font-semibold">
               <span>Customer:</span>
               <span className="text-brand-deepPurple font-bold">{orderData.customer?.name}</span>
@@ -85,7 +85,7 @@ export default function RazorpayModal({
             <button
               disabled={isProcessing}
               onClick={() => handleSimulatedPayment('fail')}
-              className="w-full py-3 px-4 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-semibold text-xs flex items-center justify-center space-x-2 transition-all disabled:opacity-50"
+              className="w-full py-3 px-4 rounded-xl border border-burgundy-200 text-burgundy-600 hover:bg-burgundy-50 font-semibold text-xs flex items-center justify-center space-x-2 transition-all disabled:opacity-50"
             >
               <XCircle className="w-4 h-4" />
               <span>Cancel Payment</span>

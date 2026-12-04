@@ -71,7 +71,7 @@ export default function CustomerLogin() {
   };
 
   return (
-    <div className="bg-[#FFF5FA] min-h-[80vh] flex items-center justify-center py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] min-h-[80vh] flex items-center justify-center py-12 sm:py-16">
       <div className="max-w-md w-full mx-auto px-4 sm:px-6">
         
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-brand-primaryPink/30 shadow-xl space-y-6">
@@ -122,7 +122,7 @@ export default function CustomerLogin() {
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium animate-fadeIn">
+            <div className="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs font-medium animate-fadeIn">
               {errorMsg}
             </div>
           )}

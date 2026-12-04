@@ -58,7 +58,7 @@ export default function ProductCard({ product, isFeatured = false }) {
       {/* Product Image Gallery Link */}
       <Link
         to={productUrl}
-        className="relative block bg-gradient-to-b from-[#FFF5FA] to-white overflow-hidden aspect-square flex items-center justify-center p-6"
+        className="relative block bg-gradient-to-b from-[#FDF7F8] to-white overflow-hidden aspect-square flex items-center justify-center p-6"
       >
         <img
           src={thumbnailImage}

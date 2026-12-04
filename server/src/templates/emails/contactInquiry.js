@@ -31,7 +31,7 @@ export function renderContactAdminAlert({ name, email, phone, inquiryType, messa
         Inquiry from ${name}
       </h2>
       <p style="color: #64748B; font-size: 13px; margin: 0;">
-        Received on ${dateFormatted} IST &bull; Category: <strong style="color: #FF2D78;">${category}</strong>
+        Received on ${dateFormatted} IST &bull; Category: <strong style="color: #800020;">${category}</strong>
       </p>
     </div>
 
@@ -45,7 +45,7 @@ export function renderContactAdminAlert({ name, email, phone, inquiryType, messa
         <tr>
           <td style="padding: 6px 0; font-size: 13px; color: #64748B; font-weight: 600;">Email Address:</td>
           <td style="padding: 6px 0; font-size: 13px; color: #0E1B4D;">
-            <a href="mailto:${email}" style="color: #FF2D78; font-weight: 700; text-decoration: none;">${email}</a>
+            <a href="mailto:${email}" style="color: #800020; font-weight: 700; text-decoration: none;">${email}</a>
           </td>
         </tr>
         <tr>
@@ -62,8 +62,8 @@ export function renderContactAdminAlert({ name, email, phone, inquiryType, messa
     </div>
 
     <!-- Message Content Box -->
-    <div style="background: #FFF5F9; border-left: 4px solid #FF2D78; border-radius: 0 12px 12px 0; padding: 20px; margin-bottom: 24px;">
-      <h3 style="color: #831843; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 10px 0; font-weight: 800;">
+    <div style="background: #FFF5F9; border-left: 4px solid #800020; border-radius: 0 12px 12px 0; padding: 20px; margin-bottom: 24px;">
+      <h3 style="color: #5C0017; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 10px 0; font-weight: 800;">
         Customer Question / Message:
       </h3>
       <p style="color: #1E293B; font-size: 14px; line-height: 1.65; margin: 0; white-space: pre-wrap; font-weight: 500;">${message}</p>

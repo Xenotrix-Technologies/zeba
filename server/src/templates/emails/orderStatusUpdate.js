@@ -153,7 +153,7 @@ export function renderOrderStatusUpdateEmail({
           </tr>
         `).join('')}
       </table>
-      <div style="text-align: right; margin-top: 8px; font-weight: 800; color: #FF2D78; font-size: 14px;">
+      <div style="text-align: right; margin-top: 8px; font-weight: 800; color: #800020; font-size: 14px;">
         Total: &#8377;${totalAmount}
       </div>
     </div>
@@ -174,7 +174,7 @@ export function renderOrderStatusUpdateEmail({
       ${trackingNum ? `
         <div style="margin-bottom: 6px; color: #4A5568;">
           <strong style="color: #0E1B4D;">Tracking / AWB Number:</strong> 
-          <span style="font-family: monospace; font-weight: 700; color: #FF2D78; background: #FFF0F6; padding: 2px 8px; border-radius: 4px; border: 1px solid #FED7E2;">${escapeHtml(trackingNum)}</span>
+          <span style="font-family: monospace; font-weight: 700; color: #800020; background: #FBECEE; padding: 2px 8px; border-radius: 4px; border: 1px solid #E8C4CC;">${escapeHtml(trackingNum)}</span>
         </div>
       ` : ''}
       ${trackingNotes ? `
@@ -209,7 +209,7 @@ export function renderOrderStatusUpdateEmail({
       ` : ''}
       <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
         <span style="color: #718096;">New Status:</span>
-        <strong style="color: #FF2D78;">${formattedNewStatus}</strong>
+        <strong style="color: #800020;">${formattedNewStatus}</strong>
       </div>
       <div style="display: flex; justify-content: space-between;">
         <span style="color: #718096;">Updated At:</span>

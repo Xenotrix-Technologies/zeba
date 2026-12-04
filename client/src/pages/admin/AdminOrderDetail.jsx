@@ -157,7 +157,7 @@ export default function AdminOrderDetail() {
                 order.status === 'delivered'
                   ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
                   : order.status === 'cancelled'
-                  ? 'bg-rose-50 text-rose-800 border-rose-300'
+                  ? 'bg-burgundy-50 text-burgundy-800 border-burgundy-300'
                   : 'bg-brand-softPink text-brand-plum border-brand-primaryPink/30'
               }`}>
                 {order.status || 'pending'}
@@ -384,7 +384,7 @@ export default function AdminOrderDetail() {
                         {new Date(hist.created_at).toLocaleString('en-IN')}
                       </span>
                       {hist.notes && (
-                        <p className="text-xs text-brand-darkPurple mt-1 bg-[#FFF5FA] p-2 rounded-lg border border-brand-primaryPink/15">
+                        <p className="text-xs text-brand-darkPurple mt-1 bg-[#FDF7F8] p-2 rounded-lg border border-brand-primaryPink/15">
                           {hist.notes}
                         </p>
                       )}
@@ -504,13 +504,13 @@ export default function AdminOrderDetail() {
 
             {selectedStatus === 'cancelled' && (
               <div>
-                <label className="block text-xs font-bold text-rose-700 mb-1">Cancellation Reason</label>
+                <label className="block text-xs font-bold text-burgundy-700 mb-1">Cancellation Reason</label>
                 <input
                   type="text"
                   value={cancellationReason}
                   onChange={(e) => setCancellationReason(e.target.value)}
                   placeholder="Reason for order cancellation..."
-                  className="w-full bg-rose-50 border border-rose-200 text-rose-900 rounded-xl px-3 py-2 text-xs outline-none focus:border-rose-400"
+                  className="w-full bg-burgundy-50 border border-burgundy-200 text-burgundy-900 rounded-xl px-3 py-2 text-xs outline-none focus:border-burgundy-400"
                 />
               </div>
             )}

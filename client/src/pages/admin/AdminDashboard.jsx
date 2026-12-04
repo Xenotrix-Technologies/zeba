@@ -453,7 +453,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Chart Granularity Switcher (Hourly, Daily, Monthly, Yearly) */}
-              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/25 text-xs font-semibold">
+              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/25 text-xs font-semibold">
                 <button
                   type="button"
                   onClick={() => setChartTab('hourly')}
@@ -503,7 +503,7 @@ export default function AdminDashboard() {
 
             {/* Quick Chart KPI Summaries - SCOPED TO SELECTED TIMEFRAME */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20">
+              <div className="p-3.5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20">
                 <div className="flex items-center justify-between text-[11px] text-[#805A82] font-semibold">
                   <span>Revenue In Period</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-softPink text-brand-brightPink font-bold">
@@ -515,7 +515,7 @@ export default function AdminDashboard() {
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20">
+              <div className="p-3.5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20">
                 <div className="flex items-center justify-between text-[11px] text-[#805A82] font-semibold">
                   <span>Total Orders</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-softPink text-brand-brightPink font-bold">
@@ -527,7 +527,7 @@ export default function AdminDashboard() {
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20 col-span-2 sm:col-span-1">
+              <div className="p-3.5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20 col-span-2 sm:col-span-1">
                 <div className="flex items-center justify-between text-[11px] text-[#805A82] font-semibold">
                   <span>Avg Order Value (AOV)</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-brand-softPink text-brand-brightPink font-bold">
@@ -548,7 +548,7 @@ export default function AdminDashboard() {
                 <div className="absolute top-0 right-4 z-20 bg-brand-deepPurple text-white px-3.5 py-2 rounded-xl text-xs shadow-xl border border-brand-primaryPink/30 flex items-center space-x-3 pointer-events-none transition-all">
                   <div>
                     <span className="font-bold text-brand-lightGold block">{hoveredPoint.label}</span>
-                    <span className="text-[11px] text-pink-200">
+                    <span className="text-[11px] text-burgundy-200">
                       ₹{hoveredPoint.totalRevenue.toFixed(2)} revenue
                     </span>
                   </div>
@@ -664,34 +664,34 @@ export default function AdminDashboard() {
             </div>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-              <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center">
+              <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center">
                 <span className="text-xs text-[#805A82] block font-semibold">Pending</span>
                 <span className="text-xl font-extrabold text-amber-600 mt-1 block">{metrics.pendingOrders}</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center">
+              <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center">
                 <span className="text-xs text-[#805A82] block font-semibold">Confirmed</span>
                 <span className="text-xl font-extrabold text-brand-deepPurple mt-1 block">{metrics.confirmedOrders}</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center">
+              <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center">
                 <span className="text-xs text-[#805A82] block font-semibold">Processing</span>
                 <span className="text-xl font-extrabold text-purple-700 mt-1 block">{metrics.processingOrders}</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center">
+              <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center">
                 <span className="text-xs text-[#805A82] block font-semibold">Shipped</span>
                 <span className="text-xl font-extrabold text-teal-700 mt-1 block">{metrics.shippedOrders}</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center">
+              <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center">
                 <span className="text-xs text-[#805A82] block font-semibold">Delivered</span>
                 <span className="text-xl font-extrabold text-emerald-700 mt-1 block">{metrics.deliveredOrders}</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center">
+              <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center">
                 <span className="text-xs text-[#805A82] block font-semibold">Cancelled</span>
-                <span className="text-xl font-extrabold text-rose-600 mt-1 block">{metrics.cancelledOrders}</span>
+                <span className="text-xl font-extrabold text-burgundy-600 mt-1 block">{metrics.cancelledOrders}</span>
               </div>
             </div>
           </div>
@@ -731,7 +731,7 @@ export default function AdminDashboard() {
                       setOrderSortBy(field);
                       setOrderSortOrder(order);
                     }}
-                    className="text-xs bg-[#FFF5FA] border border-brand-primaryPink/30 rounded-xl px-2.5 py-1.5 text-brand-deepPurple font-semibold focus:outline-none focus:ring-1 focus:ring-brand-brightPink cursor-pointer"
+                    className="text-xs bg-[#FDF7F8] border border-brand-primaryPink/30 rounded-xl px-2.5 py-1.5 text-brand-deepPurple font-semibold focus:outline-none focus:ring-1 focus:ring-brand-brightPink cursor-pointer"
                   >
                     <option value="created_at-desc">Newest First (Date ↓)</option>
                     <option value="created_at-asc">Oldest First (Date ↑)</option>
@@ -750,7 +750,7 @@ export default function AdminDashboard() {
 
             {sortedOrders.length === 0 ? (
               <div className="text-center py-12 px-4 space-y-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/30 flex items-center justify-center mx-auto text-brand-brightPink">
+                <div className="w-12 h-12 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/30 flex items-center justify-center mx-auto text-brand-brightPink">
                   <Calendar className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
@@ -781,7 +781,7 @@ export default function AdminDashboard() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs text-brand-darkPurple">
-                  <thead className="bg-[#FFF5FA] text-[#805A82] uppercase font-bold text-[10px] tracking-wider border-b border-brand-primaryPink/20 select-none">
+                  <thead className="bg-[#FDF7F8] text-[#805A82] uppercase font-bold text-[10px] tracking-wider border-b border-brand-primaryPink/20 select-none">
                     <tr>
                       <th 
                         className="p-3 cursor-pointer hover:text-brand-deepPurple transition-colors group"

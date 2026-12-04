@@ -27,7 +27,7 @@ export default function Footer() {
                 className="h-10 w-auto object-contain hover:opacity-95 transition-opacity" 
               />
             </Link>
-            <p className="text-xs text-pink-100/75 leading-relaxed">
+            <p className="text-xs text-burgundy-100/75 leading-relaxed">
               {settings.description}
             </p>
             <div className="flex items-center space-x-3 pt-2">
@@ -35,7 +35,7 @@ export default function Footer() {
                 href={settings.social?.instagram && !settings.social.instagram.includes('zeba.care') ? settings.social.instagram : 'https://www.instagram.com/zebaofficial.in/?hl=en'}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#5F3F68] hover:bg-brand-brightPink text-pink-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
+                className="w-9 h-9 rounded-lg bg-[#5F3F68] hover:bg-brand-brightPink text-burgundy-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -44,7 +44,7 @@ export default function Footer() {
                 href={settings.social?.facebook && !settings.social.facebook.includes('zeba.care') ? settings.social.facebook : 'https://www.facebook.com/profile.php?id=61594599914786'}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#5F3F68] hover:bg-brand-brightPink text-pink-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
+                className="w-9 h-9 rounded-lg bg-[#5F3F68] hover:bg-brand-brightPink text-burgundy-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
                 aria-label="Facebook"
               >
                 <Facebook className="w-4 h-4" />
@@ -53,7 +53,7 @@ export default function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#5F3F68] hover:bg-[#25D366] text-pink-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
+                className="w-9 h-9 rounded-lg bg-[#5F3F68] hover:bg-[#25D366] text-burgundy-100 hover:text-white flex items-center justify-center transition-colors border border-white/10"
                 aria-label="WhatsApp Support"
                 title="Chat with us on WhatsApp"
               >
@@ -99,22 +99,22 @@ export default function Footer() {
             <h4 className="text-white text-sm font-bold uppercase tracking-wider text-brand-lightGold">Shop Products</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/products/zeba-heating-pad-1-pack" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/products/zeba-heating-pad-1-pack" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   ZEBA Heating Pad – 1 Pack
                 </Link>
               </li>
               <li>
-                <Link to="/products/zeba-heating-pad-3-pack" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/products/zeba-heating-pad-3-pack" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   ZEBA Heating Pad – 3 Pack (Value Pack)
                 </Link>
               </li>
               <li>
-                <Link to="/cart" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/cart" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   View Shopping Bag
                 </Link>
               </li>
               <li>
-                <Link to="/checkout" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/checkout" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Express Checkout
                 </Link>
               </li>
@@ -126,32 +126,32 @@ export default function Footer() {
             <h4 className="text-white text-sm font-bold uppercase tracking-wider text-brand-lightGold">Company & Legal</h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <Link to="/about" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/about" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   About {settings.brandName}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/contact" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Contact Us & B2B Inquiries
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/privacy-policy" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms-and-conditions" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/terms-and-conditions" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Terms & Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/shipping-policy" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/shipping-policy" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Shipping & Discreet Delivery
                 </Link>
               </li>
               <li>
-                <Link to="/refund-return-policy" className="hover:text-brand-primaryPink transition-colors text-pink-100/80">
+                <Link to="/refund-return-policy" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Refund & Return Policy
                 </Link>
               </li>
@@ -161,25 +161,25 @@ export default function Footer() {
           {/* Col 4: Contact & Care */}
           <div className="space-y-3">
             <h4 className="text-white text-sm font-bold uppercase tracking-wider text-brand-lightGold">Customer Care</h4>
-            <p className="text-xs text-pink-100/75 leading-relaxed">
+            <p className="text-xs text-burgundy-100/75 leading-relaxed">
               Need assistance with an order, tracking, or guidance? We are here for you.
             </p>
             <div className="space-y-2.5 text-xs pt-1">
               <a
                 href={`mailto:${settings.supportEmail}`}
-                className="flex items-center space-x-2 hover:text-brand-primaryPink transition-colors text-pink-100/90"
+                className="flex items-center space-x-2 hover:text-brand-primaryPink transition-colors text-burgundy-100/90"
               >
                 <Mail className="w-4 h-4 text-brand-primaryPink flex-shrink-0" />
                 <span className="truncate">{settings.supportEmail}</span>
               </a>
               <a
                 href={`tel:${(settings.supportPhone || '').replace(/\s+/g, '')}`}
-                className="flex items-center space-x-2 hover:text-brand-primaryPink transition-colors text-pink-100/90"
+                className="flex items-center space-x-2 hover:text-brand-primaryPink transition-colors text-burgundy-100/90"
               >
                 <Phone className="w-4 h-4 text-brand-gold flex-shrink-0" />
                 <span>{settings.supportPhone}</span>
               </a>
-              <div className="flex items-start space-x-2 text-pink-200/70">
+              <div className="flex items-start space-x-2 text-burgundy-200/70">
                 <MapPin className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <span className="text-[11px] leading-tight">{settings.address?.city}, {settings.address?.state}, {settings.address?.country}</span>
               </div>
@@ -193,7 +193,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 text-xs">
             {/* Also on Flipkart & Amazon */}
             <div className="flex items-center gap-1.5">
-              <span className="text-pink-100/70 font-semibold text-xs sm:text-sm mr-0.5">Also on:</span>
+              <span className="text-burgundy-100/70 font-semibold text-xs sm:text-sm mr-0.5">Also on:</span>
               <a
                 href={FLIPKART_URL}
                 target="_blank"
@@ -220,7 +220,7 @@ export default function Footer() {
 
             {/* Secure Payments Icons */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-pink-100/70 font-semibold text-xs sm:text-sm mr-1">Secure Payments:</span>
+              <span className="text-burgundy-100/70 font-semibold text-xs sm:text-sm mr-1">Secure Payments:</span>
             
             {/* Razorpay */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.06] border border-white/15 text-white shadow-sm hover:border-white/30 transition-all select-none">
@@ -254,9 +254,9 @@ export default function Footer() {
           </div>
         </div>
 
-          <div className="text-center md:text-right text-xs text-pink-200/60 space-y-1">
+          <div className="text-center md:text-right text-xs text-burgundy-200/60 space-y-1">
             <p>© {new Date().getFullYear()} {settings.legalEntityName}. All rights reserved.</p>
-            <p className="text-[11px] text-pink-200/60">
+            <p className="text-[11px] text-burgundy-200/60">
               Designed for Menstrual Comfort • Developed by{' '}
               <a
                 href="https://www.xenotrix.in"

@@ -96,7 +96,7 @@ export default function OrderTracking() {
   const isCancelled = order?.status === 'cancelled';
 
   return (
-    <div className="bg-[#FFF5FA] min-h-[85vh] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] min-h-[85vh] py-12 sm:py-16">
       <SEO title="Track Your Order" noindex={true} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         
@@ -148,8 +148,8 @@ export default function OrderTracking() {
 
         {/* Error State */}
         {!loading && errorMsg && (
-          <div className="p-6 rounded-3xl bg-rose-50 border border-rose-200 text-rose-800 text-center space-y-3 shadow-sm">
-            <AlertCircle className="w-8 h-8 text-rose-600 mx-auto" />
+          <div className="p-6 rounded-3xl bg-burgundy-50 border border-burgundy-200 text-burgundy-800 text-center space-y-3 shadow-sm">
+            <AlertCircle className="w-8 h-8 text-burgundy-600 mx-auto" />
             <h3 className="font-bold text-sm">Order Lookup Failed</h3>
             <p className="text-xs max-w-md mx-auto">{errorMsg}</p>
             <div className="pt-2">
@@ -182,7 +182,7 @@ export default function OrderTracking() {
 
               <div className="flex flex-wrap items-center gap-2">
                 {isCancelled ? (
-                  <span className="px-4 py-1.5 rounded-full text-xs font-extrabold uppercase bg-rose-50 text-rose-700 border border-rose-200">
+                  <span className="px-4 py-1.5 rounded-full text-xs font-extrabold uppercase bg-burgundy-50 text-burgundy-700 border border-burgundy-200">
                     Order Cancelled
                   </span>
                 ) : (
@@ -198,16 +198,16 @@ export default function OrderTracking() {
 
             {/* Cancelled Notice */}
             {isCancelled && (
-              <div className="p-5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-2">
-                <div className="flex items-center space-x-2 font-bold text-rose-800 text-sm">
-                  <XCircle className="w-4 h-4 text-rose-600" />
+              <div className="p-5 rounded-2xl bg-burgundy-50 border border-burgundy-200 text-xs text-burgundy-900 space-y-2">
+                <div className="flex items-center space-x-2 font-bold text-burgundy-800 text-sm">
+                  <XCircle className="w-4 h-4 text-burgundy-600" />
                   <span>This order has been cancelled</span>
                 </div>
                 {order.cancellationReason && (
-                  <p className="text-rose-700"><strong>Cancellation Reason:</strong> {order.cancellationReason}</p>
+                  <p className="text-burgundy-700"><strong>Cancellation Reason:</strong> {order.cancellationReason}</p>
                 )}
                 {order.refundStatus && order.refundStatus !== 'not_applicable' && (
-                  <p className="text-rose-600 font-semibold">
+                  <p className="text-burgundy-600 font-semibold">
                     <strong>Refund Status:</strong> {order.refundStatus.toUpperCase()}
                   </p>
                 )}

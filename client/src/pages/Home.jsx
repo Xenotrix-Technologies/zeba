@@ -319,7 +319,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF5FA] text-[#38283D] relative selection:bg-brand-pink selection:text-white">
+    <div className="min-h-screen bg-[#FDF7F8] text-[#38283D] relative selection:bg-brand-pink selection:text-white">
       <SEO
         title="Periods Pain Relief Heating Pad - 100% Safe Natural Heat"
         description="Soothe menstrual cramps in minutes with ZEBA air-activated heating pads. 100% natural minerals, discreet, 8-hour soothing warmth. Order online with Pan-India COD."
@@ -332,47 +332,43 @@ export default function Home() {
         aria-hidden="true"
       />
       <div 
-        className="fixed inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#FFF5FA]/75 via-[#FFF5FA]/80 to-[#FFF5FA]/90 backdrop-blur-[0.5px]" 
+        className="fixed inset-0 pointer-events-none -z-10 bg-gradient-to-b from-[#FDF7F8]/75 via-[#FDF7F8]/80 to-[#FDF7F8]/90 backdrop-blur-[0.5px]" 
         aria-hidden="true"
       />
       
-      {/* 1. HERO SECTION (Product-Focused with Clear Lifestyle Background) */}
-      <section className="relative isolate overflow-hidden pt-12 pb-16 md:pt-16 md:pb-24 min-h-[500px] flex items-center">
-        {/* Clear Lifestyle Background Image for Hero Banner */}
-        <picture className="absolute inset-0 w-full h-full -z-10 pointer-events-none">
-          <source media="(max-width: 640px)" srcSet="/images/zeba-1pack-sm.webp" type="image/webp" />
-          <source media="(max-width: 1024px)" srcSet="/images/zeba-1pack-md.webp" type="image/webp" />
-          <img 
-            src="/images/zeba-1pack.webp"
-            alt="ZEBA Periods Pain Relief Heating Pad Banner"
-            width="2730"
-            height="1536"
-            fetchpriority="high"
-            decoding="async"
-            className="w-full h-full object-cover object-center md:object-right"
-          />
-        </picture>
-        {/* Gradient Mask: Solid on left for text legibility, clear on right to showcase packaging */}
+      {/* 1. HERO SECTION (Product-Focused Burgundy Banner) */}
+      <section className="relative isolate overflow-hidden pt-14 pb-16 md:pt-20 md:pb-24 min-h-[520px] md:min-h-[600px] flex items-center bg-[#2E000B]">
+        {/* Hero Banner Image */}
+        <img 
+          src="/images/Landing%20page%201.png"
+          alt="ZEBA Periods Pain Relief Heating Pad Banner"
+          width="1672"
+          height="941"
+          fetchpriority="high"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center -z-10 pointer-events-none"
+        />
+        {/* Burgundy Gradient Scrim: Rich dark contrast on left/mobile for text legibility, clear on center-right to showcase packaging */}
         <div 
-          className="absolute inset-0 bg-gradient-to-r from-[#FFF5FA] via-[#FFF5FA]/80 to-transparent -z-10 pointer-events-none"
+          className="absolute inset-0 bg-[#240009]/65 sm:bg-transparent sm:bg-gradient-to-r sm:from-[#240009]/92 sm:via-[#3B0010]/68 sm:to-[#240009]/15 -z-10 pointer-events-none"
           aria-hidden="true"
         />
-        {/* Subtle Decorative Pink/Purple Ambient Shapes */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-primaryPink/10 rounded-full blur-3xl -z-10 pointer-events-none" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-brand-deepPurple/10 rounded-full blur-3xl -z-10 pointer-events-none" />
+        {/* Subtle Decorative Burgundy/Gold Ambient Shapes */}
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-brightPink/15 rounded-full blur-3xl -z-10 pointer-events-none" />
+        <div className="absolute bottom-10 left-10 w-80 h-80 bg-brand-gold/10 rounded-full blur-3xl -z-10 pointer-events-none" />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-6 text-center lg:text-left mx-auto lg:mx-0">
-            {/* Large Dark-Purple Heading */}
-            <h1 className="font-brand font-extrabold text-3xl sm:text-5xl lg:text-6xl text-[#38283D] tracking-tight leading-[1.18]">
+          <div className="max-w-2xl space-y-6 text-center lg:text-left mx-auto lg:mx-0">
+            {/* Large High-Contrast Heading */}
+            <h1 className="font-brand font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.18] drop-shadow-sm">
               Menstrual Cramps Shouldn’t Stop You.{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-brightPink via-brand-deepPink to-[#805A82]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F9E784] via-[#FDF5D6] to-[#E2A4B2]">
                 Feel Soothed in Minutes.
               </span>
             </h1>
 
-            {/* Supporting text in muted plum tone */}
-            <p className="text-base sm:text-lg text-[#664069] max-w-2xl leading-relaxed font-medium">
+            {/* Supporting text in warm blush-ivory tone */}
+            <p className="text-base sm:text-lg text-burgundy-100/95 max-w-xl leading-relaxed font-medium drop-shadow-xs">
               Wearable, air-activated natural heat therapy delivering up to 8 hours of soothing period relief wherever you go.
             </p>
 
@@ -380,7 +376,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
               <Link
                 to="/products"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-brightPink to-brand-deepPink hover:opacity-95 text-white font-brand font-bold text-sm tracking-wider uppercase shadow-xl shadow-brand-pink/25 flex items-center justify-center space-x-2 btn-tactile animate-shimmer"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-brand-brightPink to-brand-deepPink hover:opacity-95 text-white font-brand font-bold text-sm tracking-wider uppercase shadow-xl shadow-black/35 border border-brand-gold/40 flex items-center justify-center space-x-2 btn-tactile animate-shimmer"
               >
                 <span>Shop Heating Pads</span>
                 <ArrowRight className="w-4 h-4" />
@@ -388,7 +384,7 @@ export default function Home() {
 
               <a
                 href="#how-to-use"
-                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white/95 border-2 border-brand-purple/30 hover:border-brand-gold text-brand-deepPurple hover:text-brand-brightPink font-brand font-bold text-sm tracking-wider uppercase shadow-sm hover:shadow transition-all text-center btn-tactile backdrop-blur-sm"
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-white/95 border-2 border-brand-gold/40 hover:border-brand-gold text-brand-deepPurple hover:text-brand-brightPink font-brand font-bold text-sm tracking-wider uppercase shadow-sm hover:shadow transition-all text-center btn-tactile backdrop-blur-sm"
               >
                 How It Works
               </a>
@@ -396,7 +392,7 @@ export default function Home() {
 
             {/* Amazon (3-Pack) & Flipkart (1-Pack) Purchase Buttons */}
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#805A82]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-burgundy-100/90">
                 Also Available On:
               </span>
               <div className="flex items-center gap-2">
@@ -487,7 +483,7 @@ export default function Home() {
       </section>
 
       {/* 4. INTERACTIVE WARMTH & CRAMP RELIEF SIMULATOR */}
-      <section className="py-16 sm:py-20 bg-[#FFF5FA] border-t border-brand-primaryPink/20">
+      <section className="py-16 sm:py-20 bg-[#FDF7F8] border-t border-brand-primaryPink/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -567,13 +563,13 @@ export default function Home() {
 
               {/* Gauge & Metrics Card (Packaging Plum/Purple) */}
               <div className="md:col-span-5 rounded-2xl bg-gradient-to-br from-[#5F3F68] to-[#38283D] p-6 text-white text-center space-y-4 shadow-md border border-brand-gold/40">
-                <div className="flex items-center justify-between text-xs text-pink-200 border-b border-white/10 pb-3">
+                <div className="flex items-center justify-between text-xs text-burgundy-200 border-b border-white/10 pb-3">
                   <span>Target Temp</span>
                   <span className="font-mono font-bold text-brand-gold">{timelineStages[activeTimelineIdx].temp}</span>
                 </div>
 
                 <div>
-                  <span className="text-[11px] uppercase tracking-wider text-pink-200 block mb-1">Cramp Ease Level</span>
+                  <span className="text-[11px] uppercase tracking-wider text-burgundy-200 block mb-1">Cramp Ease Level</span>
                   <span className="font-display font-black text-4xl text-brand-gold">
                     {timelineStages[activeTimelineIdx].reliefLevel}
                   </span>
@@ -587,7 +583,7 @@ export default function Home() {
                   />
                 </div>
 
-                <p className="text-[10px] text-pink-200/80 pt-1">
+                <p className="text-[10px] text-burgundy-200/80 pt-1">
                   Continuous soothing thermal distribution
                 </p>
               </div>
@@ -609,7 +605,7 @@ export default function Home() {
             <h2 className="font-display font-black text-3xl sm:text-4xl text-white">
               How to Use It
             </h2>
-            <p className="text-sm text-pink-100/80">
+            <p className="text-sm text-burgundy-100/80">
               Three simple steps to soothing, uninterrupted period comfort anywhere.
             </p>
           </div>
@@ -675,7 +671,7 @@ export default function Home() {
       </section>
 
       {/* 6. WHAT'S INSIDE? PURE NATURAL GOODNESS (Ingredients Breakdown) */}
-      <section className="py-16 sm:py-20 bg-[#FFF5FA] border-t border-brand-primaryPink/20">
+      <section className="py-16 sm:py-20 bg-[#FDF7F8] border-t border-brand-primaryPink/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -734,7 +730,7 @@ export default function Home() {
               <Award className="w-5 h-5 text-brand-gold" />
               <span>Safe & Gentle Formula Guarantee</span>
             </div>
-            <p className="text-xs text-pink-100">
+            <p className="text-xs text-burgundy-100">
               100% Drug-Free • Fragrance-Free • Hypoallergenic • Zero Harsh Chemicals
             </p>
           </div>
@@ -762,7 +758,7 @@ export default function Home() {
               {reviews.map((rev) => (
                 <div
                   key={rev.id}
-                  className="p-6 rounded-3xl bg-[#FFF5FA] border border-brand-primaryPink/25 shadow-sm space-y-3 flex flex-col justify-between hover:shadow-md transition-all"
+                  className="p-6 rounded-3xl bg-[#FDF7F8] border border-brand-primaryPink/25 shadow-sm space-y-3 flex flex-col justify-between hover:shadow-md transition-all"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center space-x-1 text-brand-gold">
@@ -805,7 +801,7 @@ export default function Home() {
       )}
 
       {/* 7. GOT QUESTIONS? WE GOT ANSWERS (Clean & Elevated Centered Layout) */}
-      <section className="py-20 sm:py-24 bg-[#FFF5FA] border-t border-brand-primaryPink/20 relative overflow-hidden" id="faq">
+      <section className="py-20 sm:py-24 bg-[#FDF7F8] border-t border-brand-primaryPink/20 relative overflow-hidden" id="faq">
         {/* Ambient Lighting Accents */}
         <div className="absolute top-1/3 -left-32 w-80 h-80 bg-brand-primaryPink/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 right-0 w-96 h-96 bg-brand-deepPurple/5 rounded-full blur-3xl pointer-events-none" />
@@ -906,7 +902,7 @@ export default function Home() {
                                   e.stopPropagation();
                                   setHelpfulVotes(prev => ({ ...prev, [faq.id || idx]: 'no' }));
                                 }}
-                                className="p-1 rounded-md hover:bg-rose-100 text-[#805A82] hover:text-rose-700 transition-colors"
+                                className="p-1 rounded-md hover:bg-burgundy-100 text-[#805A82] hover:text-burgundy-700 transition-colors"
                                 aria-label="Not helpful"
                               >
                                 <ThumbsDown className="w-3.5 h-3.5" />
@@ -988,7 +984,7 @@ export default function Home() {
           </div>
 
           {/* Micro Trust Strip */}
-          <div className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-pink-200/90 font-medium">
+          <div className="pt-4 flex flex-wrap items-center justify-center gap-6 text-xs text-burgundy-200/90 font-medium">
             <span className="flex items-center space-x-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>100% Drug-Free</span>
