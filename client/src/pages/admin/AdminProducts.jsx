@@ -292,7 +292,7 @@ export default function AdminProducts() {
                           type="text"
                           value={editingProduct.name}
                           onChange={(e) => setEditingProduct({ ...editingProduct, name: e.target.value })}
-                          className="w-full bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
+                          className="w-full bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
                         />
                       </div>
 
@@ -304,7 +304,7 @@ export default function AdminProducts() {
                             step="1"
                             value={editingProduct.price}
                             onChange={(e) => setEditingProduct({ ...editingProduct, price: e.target.value })}
-                            className="w-full bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
+                            className="w-full bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
                           />
                         </div>
 
@@ -345,7 +345,7 @@ export default function AdminProducts() {
                             className={`w-full border rounded-xl p-2.5 outline-none transition-all ${
                               editingProduct.show_original_price === false
                                 ? 'bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed select-none placeholder:text-slate-400'
-                                : 'bg-[#FFF5FA] border-brand-primaryPink/30 text-brand-darkPurple focus:border-brand-brightPink focus:bg-white'
+                                : 'bg-[#FDF7F8] border-brand-primaryPink/30 text-brand-darkPurple focus:border-brand-brightPink focus:bg-white'
                             }`}
                           />
                           <p className="text-[10px] text-[#805A82] mt-1">
@@ -363,7 +363,7 @@ export default function AdminProducts() {
                             type="number"
                             value={editingProduct.stock_quantity}
                             onChange={(e) => setEditingProduct({ ...editingProduct, stock_quantity: e.target.value })}
-                            className="w-full bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
+                            className="w-full bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
                           />
                         </div>
 
@@ -374,7 +374,7 @@ export default function AdminProducts() {
                             value={editingProduct.badge_text || ''}
                             onChange={(e) => setEditingProduct({ ...editingProduct, badge_text: e.target.value })}
                             placeholder="Best Value"
-                            className="w-full bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
+                            className="w-full bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
                           />
                         </div>
                       </div>
@@ -395,7 +395,7 @@ export default function AdminProducts() {
                           value={editingProduct.barcode || ''}
                           onChange={(e) => setEditingProduct({ ...editingProduct, barcode: e.target.value })}
                           placeholder="e.g. 8939138422458 or ZEBA-01PACK"
-                          className="w-full bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white font-mono text-xs"
+                          className="w-full bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white font-mono text-xs"
                         />
                       </div>
 
@@ -446,7 +446,7 @@ export default function AdminProducts() {
                               <button
                                 type="button"
                                 onClick={handleRemoveBarcodeImage}
-                                className="inline-flex items-center space-x-1 text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg border border-rose-200 transition-colors cursor-pointer"
+                                className="inline-flex items-center space-x-1 text-[11px] font-bold text-burgundy-600 bg-burgundy-50 hover:bg-burgundy-100 px-2.5 py-1.5 rounded-lg border border-burgundy-200 transition-colors cursor-pointer"
                                 title="Remove Barcode Image"
                               >
                                 <Trash2 className="w-3 h-3" />
@@ -571,7 +571,7 @@ export default function AdminProducts() {
                               <button
                                 type="button"
                                 onClick={() => handleRemoveProductImage(idx)}
-                                className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 bg-white/95 hover:bg-rose-500 hover:text-white text-rose-600 p-1 rounded transition-all shadow-xs cursor-pointer"
+                                className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 bg-white/95 hover:bg-burgundy-500 hover:text-white text-burgundy-600 p-1 rounded transition-all shadow-xs cursor-pointer"
                                 title="Delete this image"
                               >
                                 <Trash2 className="w-3 h-3" />
@@ -665,7 +665,7 @@ export default function AdminProducts() {
                           rows="2"
                           value={editingProduct.short_description}
                           onChange={(e) => setEditingProduct({ ...editingProduct, short_description: e.target.value })}
-                          className="w-full bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
+                          className="w-full bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple rounded-xl p-2.5 outline-none focus:border-brand-brightPink focus:bg-white"
                         />
                       </div>
 
@@ -711,7 +711,7 @@ export default function AdminProducts() {
                               e.currentTarget.onerror = null;
                               e.currentTarget.src = '/images/zeba-1pack.webp';
                             }}
-                            className="w-24 h-24 object-contain rounded-2xl border border-brand-primaryPink/25 bg-[#FFF5FA] p-2"
+                            className="w-24 h-24 object-contain rounded-2xl border border-brand-primaryPink/25 bg-[#FDF7F8] p-2"
                           />
                           {images.length > 1 && (
                             <div className="flex items-center space-x-1 justify-center">

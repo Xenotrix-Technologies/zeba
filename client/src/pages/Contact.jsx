@@ -47,7 +47,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] py-12 sm:py-16">
       <SEO
         title="Contact ZEBA Support | Customer Care & Corporate Inquiries"
         description="Have questions about ZEBA Heating Pads, delivery status, or bulk corporate gifting? Contact our Kerala care team via WhatsApp, phone (+91 75609 61509), or email."
@@ -104,7 +104,7 @@ export default function Contact() {
               <div className="space-y-3 text-xs text-brand-darkPurple">
                 <a
                   href={`mailto:${settings.supportEmail}`}
-                  className="flex items-center space-x-3 p-3 rounded-2xl bg-[#FFF5FA] hover:bg-brand-softPink transition-colors group border border-brand-primaryPink/15"
+                  className="flex items-center space-x-3 p-3 rounded-2xl bg-[#FDF7F8] hover:bg-brand-softPink transition-colors group border border-brand-primaryPink/15"
                 >
                   <div className="w-8 h-8 rounded-xl bg-brand-softPink text-brand-brightPink flex items-center justify-center group-hover:bg-brand-brightPink group-hover:text-white transition-colors flex-shrink-0 border border-brand-primaryPink/30">
                     <Mail className="w-4 h-4" />
@@ -117,7 +117,7 @@ export default function Contact() {
 
                 <a
                   href={`tel:${(settings.supportPhone || '').replace(/\s+/g, '')}`}
-                  className="flex items-center space-x-3 p-3 rounded-2xl bg-[#FFF5FA] hover:bg-brand-softPink transition-colors group border border-brand-primaryPink/15"
+                  className="flex items-center space-x-3 p-3 rounded-2xl bg-[#FDF7F8] hover:bg-brand-softPink transition-colors group border border-brand-primaryPink/15"
                 >
                   <div className="w-8 h-8 rounded-xl bg-[#FDF5D6] text-brand-gold flex items-center justify-center group-hover:bg-brand-gold group-hover:text-white transition-colors flex-shrink-0 border border-brand-gold/40">
                     <Phone className="w-4 h-4" />
@@ -128,7 +128,7 @@ export default function Contact() {
                   </div>
                 </a>
 
-                <div className="flex items-start space-x-3 p-3 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/15">
+                <div className="flex items-start space-x-3 p-3 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/15">
                   <div className="w-8 h-8 rounded-xl bg-white text-brand-deepPurple border border-brand-primaryPink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <MapPin className="w-4 h-4 text-brand-brightPink" />
                   </div>
@@ -148,7 +148,7 @@ export default function Contact() {
                     <Briefcase className="w-4 h-4" />
                     <span className="font-bold text-xs uppercase tracking-wider">Corporate & B2B Orders</span>
                   </div>
-                  <p className="text-[11px] text-pink-100/80">
+                  <p className="text-[11px] text-burgundy-100/80">
                     Planning corporate wellness gifts or wholesale procurement (Min: {settings.b2b?.minOrderQuantity || 50} units)? Reach our B2B desk directly:
                   </p>
                   <a

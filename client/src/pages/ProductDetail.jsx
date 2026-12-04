@@ -68,7 +68,7 @@ export function resolveProduct(prods, targetSlug, searchParams) {
  */
 function ProductDetailSkeleton() {
   return (
-    <div className="bg-[#FFF5FA] py-8 sm:py-12 animate-pulse">
+    <div className="bg-[#FDF7F8] py-8 sm:py-12 animate-pulse">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Gallery Skeleton */}
@@ -370,7 +370,7 @@ export default function ProductDetail() {
   // Not Found State - when product is not in database
   if (notFound || !currentProduct) {
     return (
-      <div className="min-h-[60vh] bg-[#FFF5FA] flex flex-col items-center justify-center px-4 py-20 text-center">
+      <div className="min-h-[60vh] bg-[#FDF7F8] flex flex-col items-center justify-center px-4 py-20 text-center">
         <div className="w-16 h-16 rounded-full bg-brand-softPink flex items-center justify-center mb-4 text-brand-brightPink">
           <AlertCircle className="w-8 h-8" />
         </div>
@@ -484,7 +484,7 @@ export default function ProductDetail() {
   } : null;
 
   return (
-    <div className="bg-[#FFF5FA] py-8 sm:py-12">
+    <div className="bg-[#FDF7F8] py-8 sm:py-12">
       <SEO
         title={currentProduct.name}
         description={`Buy ${currentProduct.name}. Ultra-thin air-activated natural mineral heat therapy providing 8+ hours of menstrual cramp relief. Pan-India Cash on Delivery available.`}
@@ -864,7 +864,7 @@ export default function ProductDetail() {
             {/* TAB: REVIEWS (Live Database Powered with non-blocking loader) */}
             {activeTab === 'reviews' && (
               <div className="space-y-8 animate-fade-in">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-[#FFF5FA] rounded-2xl border border-brand-primaryPink/25">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-[#FDF7F8] rounded-2xl border border-brand-primaryPink/25">
                   <div className="flex items-center space-x-4">
                     <div className="text-center">
                       <span className="font-display font-black text-4xl text-brand-deepPurple">
@@ -979,7 +979,7 @@ export default function ProductDetail() {
                     ))}
                   </div>
                 ) : reviewsError ? (
-                  <div className="p-4 rounded-xl bg-rose-50 text-rose-700 text-xs border border-rose-200 text-center">
+                  <div className="p-4 rounded-xl bg-burgundy-50 text-burgundy-700 text-xs border border-burgundy-200 text-center">
                     {reviewsError}
                   </div>
                 ) : reviews.length === 0 ? (
@@ -989,7 +989,7 @@ export default function ProductDetail() {
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {reviews.map((rev) => (
-                      <div key={rev.id} className="p-5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20 space-y-2.5">
+                      <div key={rev.id} className="p-5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20 space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center space-x-1 text-brand-gold">
                             {[...Array(rev.rating || 5)].map((_, i) => (
@@ -1147,7 +1147,7 @@ export default function ProductDetail() {
                 ) : (
                   <div className="space-y-3 text-xs">
                     {faqs.map((f, i) => (
-                      <div key={f.id || i} className="p-4 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/25 space-y-1">
+                      <div key={f.id || i} className="p-4 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/25 space-y-1">
                         <strong className="text-brand-deepPurple font-bold text-sm block">Q: {f.question}</strong>
                         <p className="text-[#805A82] leading-relaxed">A: {f.answer}</p>
                       </div>

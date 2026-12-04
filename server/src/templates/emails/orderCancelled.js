@@ -100,8 +100,8 @@ export function renderOrderCancelledEmail({
     ` : ''}
 
     ${isAdmin ? `
-      <div style="background-color: #FFF0F6; border: 1px solid #FED7E2; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 13px;">
-        <h4 style="color: #D00A52; margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase;">Customer Contact</h4>
+      <div style="background-color: #FBECEE; border: 1px solid #E8C4CC; padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-size: 13px;">
+        <h4 style="color: #5C0017; margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase;">Customer Contact</h4>
         <p style="margin: 0; color: #4A5568; line-height: 1.5;">
           <strong>Name:</strong> ${customerName}<br>
           <strong>Email:</strong> ${customerEmail}<br>

@@ -30,7 +30,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFF5FA] flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-[#FDF7F8] flex items-center justify-center p-4 relative overflow-hidden">
       {/* Decorative ambient background glow */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-primaryPink/15 rounded-full blur-3xl -z-10 pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brand-deepPurple/10 rounded-full blur-3xl -z-10 pointer-events-none" />
@@ -51,8 +51,8 @@ export default function AdminLogin() {
         </div>
 
         {errorMsg && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center space-x-2.5 animate-fadeIn">
-            <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+          <div className="p-3.5 rounded-xl bg-burgundy-50 border border-burgundy-200 text-burgundy-700 text-xs flex items-center space-x-2.5 animate-fadeIn">
+            <AlertCircle className="w-4 h-4 text-burgundy-600 flex-shrink-0" />
             <span className="font-medium">{errorMsg}</span>
           </div>
         )}
@@ -69,7 +69,7 @@ export default function AdminLogin() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="yourname@domain.com"
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple placeholder-[#805A82]/50 focus:border-brand-brightPink focus:bg-white focus:ring-2 focus:ring-brand-pink/20 outline-none text-xs font-medium transition-colors"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple placeholder-[#805A82]/50 focus:border-brand-brightPink focus:bg-white focus:ring-2 focus:ring-brand-pink/20 outline-none text-xs font-medium transition-colors"
               />
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function AdminLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••••••"
-                className="w-full pl-10 pr-10 py-3 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/30 text-brand-darkPurple placeholder-[#805A82]/50 focus:border-brand-brightPink focus:bg-white focus:ring-2 focus:ring-brand-pink/20 outline-none text-xs font-medium transition-colors"
+                className="w-full pl-10 pr-10 py-3 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/30 text-brand-darkPurple placeholder-[#805A82]/50 focus:border-brand-brightPink focus:bg-white focus:ring-2 focus:ring-brand-pink/20 outline-none text-xs font-medium transition-colors"
               />
               <button
                 type="button"

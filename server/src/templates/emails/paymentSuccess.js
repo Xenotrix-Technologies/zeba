@@ -31,7 +31,7 @@ export function renderPaymentSuccessEmail({ order, razorpayPaymentId, paymentMet
       <tr>
         <td style="padding: 12px 0; border-bottom: 1px solid #EDF2F7; font-size: 13px; color: #0E1B4D;">
           <strong>${name}</strong><br>
-          <span style="font-size: 11px; color: #FF2D78; font-weight: 600;">${pack}</span>
+          <span style="font-size: 11px; color: #800020; font-weight: 600;">${pack}</span>
         </td>
         <td style="padding: 12px 0; border-bottom: 1px solid #EDF2F7; font-size: 13px; text-align: center; color: #4A5568;">
           Qty: ${qty}
@@ -80,7 +80,7 @@ export function renderPaymentSuccessEmail({ order, razorpayPaymentId, paymentMet
 
     <!-- Order Items Table -->
     <div style="margin-bottom: 20px;">
-      <h3 style="color: #0E1B4D; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px 0; border-bottom: 2px solid #FF2D78; padding-bottom: 6px;">
+      <h3 style="color: #0E1B4D; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px 0; border-bottom: 2px solid #800020; padding-bottom: 6px;">
         Order Summary
       </h3>
       <table style="width: 100%; border-collapse: collapse;">
@@ -106,15 +106,15 @@ export function renderPaymentSuccessEmail({ order, razorpayPaymentId, paymentMet
         <span>Discreet Shipping:</span>
         <span style="font-weight: 600; color: #38A169;">${shippingFee === 0 ? 'FREE' : `&#8377;${shippingFee.toFixed(2)}`}</span>
       </div>
-      <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #CBD5E0; font-size: 16px; font-weight: 800; color: #FF2D78;">
+      <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #CBD5E0; font-size: 16px; font-weight: 800; color: #800020;">
         <span>Total Paid:</span>
         <span>&#8377;${totalAmount}</span>
       </div>
     </div>
 
     <!-- Shipping Address Card -->
-    <div style="background-color: #FFF0F6; border: 1px solid #FED7E2; padding: 16px 18px; border-radius: 12px; margin-bottom: 20px;">
-      <h4 style="color: #D00A52; margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Delivery Address</h4>
+    <div style="background-color: #FBECEE; border: 1px solid #E8C4CC; padding: 16px 18px; border-radius: 12px; margin-bottom: 20px;">
+      <h4 style="color: #5C0017; margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Delivery Address</h4>
       <p style="margin: 0; font-size: 13px; color: #4A5568; line-height: 1.5;">
         <strong style="color: #0E1B4D;">${customerName}</strong> ${addressPhone ? `(${addressPhone})` : ''}<br>
         ${addressLine1 ? `${addressLine1}<br>` : ''}

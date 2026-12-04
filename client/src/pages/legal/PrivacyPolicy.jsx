@@ -4,7 +4,7 @@ import SEO from '../../components/SEO';
 
 export default function PrivacyPolicy() {
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] py-12 sm:py-16">
       <SEO
         title="Privacy Policy | ZEBA Period Care"
         description="Read ZEBA's customer privacy policy. Learn how we safeguard your personal details, shipping information, and secure online transactions."
@@ -49,7 +49,7 @@ export default function PrivacyPolicy() {
           <p>
             If you have questions about our privacy practices, contact our Data Grievance Officer at <strong>{businessConfig.supportEmail}</strong> or by writing to our registered office:
           </p>
-          <div className="p-3.5 rounded-xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-xs text-[#805A82] mt-2">
+          <div className="p-3.5 rounded-xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-xs text-[#805A82] mt-2">
             <strong className="text-brand-deepPurple">{businessConfig.legalEntityName}</strong><br />
             {businessConfig.address.formatted}
           </div>

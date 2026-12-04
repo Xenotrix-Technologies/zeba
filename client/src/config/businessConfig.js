@@ -34,7 +34,7 @@ export const businessConfig = {
   salesEmail: env.SALES_EMAIL || env.CONTACT_EMAIL || 'info@zebaofficial.in',
   b2bEmail: env.B2B_EMAIL || env.CONTACT_EMAIL || 'info@zebaofficial.in',
   ownerEmail: env.OWNER_EMAIL || env.ADMIN_DEFAULT_EMAIL || 'zebaofficial2013@gmail.com',
-  
+
   supportPhone: sanitizePhone(env.CONTACT_PHONE, '+91 75609 61509'),
   supportPhoneRaw: sanitizePhone(env.CONTACT_PHONE_RAW || (env.CONTACT_PHONE ? env.CONTACT_PHONE.replace(/[^0-9]/g, '') : null), '7560961509'),
   supportHours: env.SUPPORT_HOURS || 'Monday – Saturday: 9:00 AM – 7:00 PM IST',
@@ -45,9 +45,9 @@ export const businessConfig = {
     numberRaw: sanitizePhone(env.WHATSAPP_NUMBER ? env.WHATSAPP_NUMBER.replace(/[^0-9]/g, '') : (env.CONTACT_PHONE ? env.CONTACT_PHONE.replace(/[^0-9]/g, '') : null), '917560961509'),
     displayNumber: sanitizePhone(env.WHATSAPP_DISPLAY || env.CONTACT_PHONE, '+91 75609 61509'),
     defaultMessage: 'Hi ZEBA Team, I would like to inquire about the Period Pain Relief Heating Pads.',
-    orderQueryMessage: (orderNumber) => 
+    orderQueryMessage: (orderNumber) =>
       `Hi ZEBA Team, I have a question regarding my order #${orderNumber || ''}.`,
-    productQueryMessage: (productName) => 
+    productQueryMessage: (productName) =>
       `Hi ZEBA Team, I have a question about ${productName}.`,
     getWhatsAppUrl: function (customMessage) {
       const msg = encodeURIComponent(customMessage || this.defaultMessage);
@@ -132,7 +132,7 @@ export const businessConfig = {
     secondaryText: '• 100% Safe Natural Minerals • Discreet Packaging',
     couponCode: '',
     linkUrl: '',
-    bgColor: '#e60e8c',
+    bgColor: '#800020',
     textColor: '#FFFFFF',
     accentColor: '#FFFFFF',
     icon: 'Sparkles',

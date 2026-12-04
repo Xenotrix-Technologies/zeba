@@ -59,7 +59,7 @@ export default function CartDrawer() {
         <div className="w-full sm:w-[28rem] max-w-full bg-white shadow-2xl flex flex-col h-full">
           
           {/* Header */}
-          <div className="p-4 sm:p-6 border-b border-brand-pink/15 flex items-center justify-between bg-[#FFF5FA]">
+          <div className="p-4 sm:p-6 border-b border-brand-pink/15 flex items-center justify-between bg-[#FDF7F8]">
             <div className="flex items-center space-x-2">
               <ShoppingBag className="w-5 h-5 text-brand-brightPink" />
               <h2 className="text-lg font-bold text-brand-deepPurple">Your Shopping Bag</h2>
@@ -77,7 +77,7 @@ export default function CartDrawer() {
           </div>
 
           {/* Free Shipping Progress Bar */}
-          <div className="bg-[#FFF5FA] px-4 py-3 border-b border-brand-pink/15">
+          <div className="bg-[#FDF7F8] px-4 py-3 border-b border-brand-pink/15">
             <div className="flex items-center justify-between text-xs font-semibold text-brand-darkPurple mb-1.5">
               <span>
                 {isAlwaysFreeShipping ? (
@@ -147,7 +147,7 @@ export default function CartDrawer() {
                       </h4>
                       <button
                         onClick={() => removeFromCart(item.id)}
-                        className="text-slate-400 hover:text-rose-500 p-1 transition-colors flex-shrink-0"
+                        className="text-slate-400 hover:text-burgundy-500 p-1 transition-colors flex-shrink-0"
                         aria-label="Remove item"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -200,7 +200,7 @@ export default function CartDrawer() {
 
           {/* Footer actions */}
           {cart.length > 0 && (
-            <div className="p-4 sm:p-6 border-t border-brand-pink/15 bg-[#FFF5FA] space-y-3">
+            <div className="p-4 sm:p-6 border-t border-brand-pink/15 bg-[#FDF7F8] space-y-3">
               {totalSavings > 0 && (
                 <div className="flex items-center justify-between text-xs text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg font-semibold border border-emerald-200/80">
                   <span>You're saving on this bundle:</span>

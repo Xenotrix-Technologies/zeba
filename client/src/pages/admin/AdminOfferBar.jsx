@@ -42,7 +42,7 @@ const DEFAULT_OFFER_BAR = {
   message: 'Special Offer: Free Fast Shipping on orders above ₹1000!',
   secondaryText: '• 100% Safe Natural Minerals • Discreet Packaging',
   linkUrl: '',
-  bgColor: '#e60e8c',
+  bgColor: '#800020',
   textColor: '#FFFFFF',
   accentColor: '#FFFFFF',
   icon: 'Sparkles',
@@ -95,7 +95,7 @@ export default function AdminOfferBar() {
               message: initialMessage,
               secondaryText: remoteOfferBar.secondaryText !== undefined ? remoteOfferBar.secondaryText : '• 100% Safe Natural Minerals • Discreet Packaging',
               linkUrl: remoteOfferBar.linkUrl || '',
-              bgColor: '#e60e8c',
+              bgColor: '#800020',
               textColor: '#FFFFFF',
               accentColor: '#FFFFFF',
               icon: remoteOfferBar.icon || 'Sparkles',
@@ -131,7 +131,7 @@ export default function AdminOfferBar() {
         pulseEffect: Boolean(form.pulseEffect),
         showSecondaryOnMobile: Boolean(form.showSecondaryOnMobile),
         couponCode: '',
-        bgColor: '#e60e8c',
+        bgColor: '#800020',
         textColor: '#FFFFFF',
         accentColor: '#FFFFFF'
       };
@@ -262,7 +262,7 @@ export default function AdminOfferBar() {
             {form.enabled ? (
               <div
                 style={{
-                  backgroundColor: form.bgColor || '#e60e8c',
+                  backgroundColor: form.bgColor || '#800020',
                   color: form.textColor || '#FFFFFF'
                 }}
                 className={`py-2 px-4 text-xs md:text-sm font-brand font-medium tracking-wide text-center border-b border-white/10 flex items-center justify-center flex-wrap gap-x-2 gap-y-1 transition-all ${

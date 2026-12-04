@@ -118,18 +118,18 @@ export function renderPaymentConfirmationEmail({ order, transactionId, razorpayP
 
     ${isAdmin ? `
       <!-- Admin Customer Summary & Delivery Address -->
-      <div style="background-color: #FFF0F6; border: 1px solid #FED7E2; padding: 16px 20px; border-radius: 12px; margin-bottom: 22px; font-size: 13px;">
-        <h4 style="color: #D00A52; margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800;">
+      <div style="background-color: #FBECEE; border: 1px solid #E8C4CC; padding: 16px 20px; border-radius: 12px; margin-bottom: 22px; font-size: 13px;">
+        <h4 style="color: #5C0017; margin: 0 0 10px 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 800;">
           Customer &amp; Shipping Information
         </h4>
         <div style="margin-bottom: 12px; color: #4A5568; line-height: 1.6;">
           <strong>Name:</strong> ${customerName}<br>
           <strong>Email:</strong> <a href="mailto:${customerEmail}" style="color: #2B6CB0; text-decoration: none;">${customerEmail}</a><br>
-          <strong>Phone:</strong> <a href="tel:${customerPhone}" style="color: #D00A52; font-weight: 700; text-decoration: none;">${customerPhone}</a>
+          <strong>Phone:</strong> <a href="tel:${customerPhone}" style="color: #5C0017; font-weight: 700; text-decoration: none;">${customerPhone}</a>
         </div>
         ${hasAddress ? `
         <div style="border-top: 1px dashed #FEB2B2; padding-top: 10px; margin-top: 10px; color: #2D3748; line-height: 1.5;">
-          <strong style="color: #D00A52; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">📍 Delivery Address:</strong>
+          <strong style="color: #5C0017; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">📍 Delivery Address:</strong>
           ${addressLine1 ? `<span>${addressLine1}</span><br>` : ''}
           ${addressLine2 ? `<span>${addressLine2}</span><br>` : ''}
           <strong>${addressLine3}</strong><br>
@@ -157,7 +157,7 @@ export function renderPaymentConfirmationEmail({ order, transactionId, razorpayP
 
     <!-- Order Items Summary Table -->
     <div style="margin-bottom: 20px;">
-      <h3 style="color: #0E1B4D; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px 0; border-bottom: 2px solid #FF2D78; padding-bottom: 6px;">
+      <h3 style="color: #0E1B4D; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px 0; border-bottom: 2px solid #800020; padding-bottom: 6px;">
         Order Items
       </h3>
       <table style="width: 100%; border-collapse: collapse;">

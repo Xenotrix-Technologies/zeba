@@ -8,16 +8,16 @@ export default {
     extend: {
       colors: {
         zeba: {
-          // Exact Packaging Feminine Pink + Purple Palette with Gold
-          primaryPink: '#E58BC2',
-          brightPink: '#e60e8c',
-          deepPink: '#c90a78',
-          pink: '#e60e8c',
-          hotPink: '#e60e8c',
-          magenta: '#e60e8c',
-          deepMagenta: '#c90a78',
-          softPink: '#FFEAF4',
-          blush: '#FFF5FA',
+          // Luxury Burgundy + Purple Palette with Gold
+          primaryPink: '#B85A72',
+          brightPink: '#800020',
+          deepPink: '#5C0017',
+          pink: '#800020',
+          hotPink: '#800020',
+          magenta: '#800020',
+          deepMagenta: '#5C0017',
+          softPink: '#FBECEE',
+          blush: '#FDF7F8',
 
           // Packaging Plum & Deep Purple
           purple: '#805A82',
@@ -44,18 +44,18 @@ export default {
           darkGold: '#B5941E',
 
           // Backgrounds & Surfaces
-          bgRose: '#FFF5FA',
-          bgSoft: '#FFF5FA',
+          bgRose: '#FDF7F8',
+          bgSoft: '#FDF7F8',
           surfaceWhite: '#FFFFFF'
         },
         brand: {
-          pink: '#e60e8c',
-          primaryPink: '#E58BC2',
-          brightPink: '#e60e8c',
-          deepPink: '#c90a78',
-          softPink: '#FFEAF4',
-          blush: '#FFF5FA',
-          roseBg: '#FFF5FA',
+          pink: '#800020',
+          primaryPink: '#B85A72',
+          brightPink: '#800020',
+          deepPink: '#5C0017',
+          softPink: '#FBECEE',
+          blush: '#FDF7F8',
+          roseBg: '#FDF7F8',
 
           purple: '#805A82',
           plum: '#805A82',
@@ -74,6 +74,19 @@ export default {
           darkNavy: '#38283D',
           deepNavy: '#4A2F52',
           lavender: '#805A82'
+        },
+        burgundy: {
+          50: '#FDF7F8',
+          100: '#FBECEE',
+          200: '#F2D0D7',
+          300: '#E2A4B2',
+          400: '#C96D82',
+          500: '#A63A54',
+          600: '#800020',
+          700: '#6B001B',
+          800: '#5C0017',
+          900: '#470012',
+          950: '#2E000B',
         }
       },
       fontFamily: {
@@ -85,9 +98,9 @@ export default {
         heading: ['"Cinzel"', 'serif']
       },
       boxShadow: {
-        'brand': '0 10px 30px -10px rgba(232, 79, 165, 0.25)',
+        'brand': '0 10px 30px -10px rgba(128, 0, 32, 0.25)',
         'brand-lg': '0 20px 40px -15px rgba(95, 63, 104, 0.20)',
-        'magenta-glow': '0 0 25px rgba(232, 79, 165, 0.35)',
+        'magenta-glow': '0 0 25px rgba(128, 0, 32, 0.35)',
         'gold-glow': '0 0 20px rgba(217, 182, 47, 0.35)',
         'purple-glow': '0 0 20px rgba(95, 63, 104, 0.25)',
         'lavender-glow': '0 0 20px rgba(128, 90, 130, 0.25)'

@@ -40,19 +40,19 @@ ZEBA Team`;
         You have requested <strong>Cash on Delivery (COD)</strong> for your order at <strong>${brandName}</strong>.
       </p>
 
-      <div style="text-align: center; margin: 32px 0; background: #FFF5FA; border: 2px dashed #FF2D78; border-radius: 16px; padding: 24px 20px;">
+      <div style="text-align: center; margin: 32px 0; background: #FDF7F8; border: 2px dashed #800020; border-radius: 16px; padding: 24px 20px;">
         <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #805A82; display: block; margin-bottom: 8px;">
           Your OTP Verification Code
         </span>
-        <div style="font-family: 'Courier New', Courier, monospace; font-size: 38px; font-weight: 900; letter-spacing: 8px; color: #FF2D78; padding: 6px 0;">
+        <div style="font-family: 'Courier New', Courier, monospace; font-size: 38px; font-weight: 900; letter-spacing: 8px; color: #800020; padding: 6px 0;">
           ${otp}
         </div>
-        <span style="font-size: 12px; font-weight: 600; color: #D00A52; display: inline-block; margin-top: 8px; background: rgba(255, 45, 120, 0.1); padding: 4px 12px; rounded: 8px; border-radius: 6px;">
+        <span style="font-size: 12px; font-weight: 600; color: #5C0017; display: inline-block; margin-top: 8px; background: rgba(128, 0, 32, 0.1); padding: 4px 12px; rounded: 8px; border-radius: 6px;">
           ⏱ Valid for 5 minutes
         </span>
       </div>
 
-      <div style="background: #FDF9FB; border-left: 4px solid #FF2D78; padding: 14px 16px; margin: 24px 0; border-radius: 0 10px 10px 0;">
+      <div style="background: #FDF9FB; border-left: 4px solid #800020; padding: 14px 16px; margin: 24px 0; border-radius: 0 10px 10px 0;">
         <p style="margin: 0; font-size: 13px; color: #5F3F68; font-weight: 600;">
           🔒 Security Notice: Please do not share this OTP with anyone. ZEBA team members will never ask for your OTP.
         </p>

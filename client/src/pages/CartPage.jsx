@@ -51,7 +51,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="bg-[#FFF5FA] py-10 sm:py-14">
+    <div className="bg-[#FDF7F8] py-10 sm:py-14">
       <SEO title="Shopping Bag" noindex={true} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -64,7 +64,7 @@ export default function CartPage() {
           </div>
           <button
             onClick={clearCart}
-            className="text-xs text-[#805A82] hover:text-rose-600 transition-colors font-semibold"
+            className="text-xs text-[#805A82] hover:text-burgundy-600 transition-colors font-semibold"
           >
             Clear Bag
           </button>
@@ -160,7 +160,7 @@ export default function CartPage() {
 
                   <button
                     onClick={() => removeFromCart(item.id)}
-                    className="text-slate-400 hover:text-rose-600 p-2 transition-colors"
+                    className="text-slate-400 hover:text-burgundy-600 p-2 transition-colors"
                     aria-label="Remove item"
                   >
                     <Trash2 className="w-4 h-4" />

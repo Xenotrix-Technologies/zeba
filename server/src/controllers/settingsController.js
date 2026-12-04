@@ -1,5 +1,19 @@
 import { query } from '../config/db.js';
 
+const LEGACY_PINK_COLORS = new Set([
+  '#e60e8c',
+  '#c90a78',
+  '#e84fa5',
+  '#d94696',
+  '#ff2d78',
+  '#d00a52'
+]);
+
+function resolveOfferBarBgColor(color) {
+  if (!color || typeof color !== 'string') return '#800020';
+  return LEGACY_PINK_COLORS.has(color.trim().toLowerCase()) ? '#800020' : color;
+}
+
 /**
  * GET /api/settings
  * Public endpoint returning all consolidated store settings from PostgreSQL
@@ -119,7 +133,7 @@ export async function getPublicSettings(req, res, next) {
           secondaryText: offerBar.secondaryText !== undefined ? offerBar.secondaryText : '• 100% Safe Natural Minerals • Discreet Packaging',
           couponCode: offerBar.couponCode || '',
           linkUrl: offerBar.linkUrl || '',
-          bgColor: offerBar.bgColor || '#e60e8c',
+          bgColor: resolveOfferBarBgColor(offerBar.bgColor),
           textColor: offerBar.textColor || '#FFFFFF',
           accentColor: offerBar.accentColor || '#FFFFFF',
           icon: offerBar.icon || 'Sparkles',

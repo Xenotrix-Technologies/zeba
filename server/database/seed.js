@@ -312,7 +312,7 @@ export async function seedDatabase() {
         secondaryText: '• 100% Safe Natural Minerals • Discreet Packaging',
         couponCode: '',
         linkUrl: '',
-        bgColor: '#e60e8c',
+        bgColor: '#800020',
         textColor: '#FFFFFF',
         accentColor: '#FFFFFF',
         icon: 'Sparkles',
@@ -330,6 +330,13 @@ export async function seedDatabase() {
       [s.key, JSON.stringify(s.value), s.category, s.description]
     );
   }
+  await query(
+    `UPDATE store_settings
+     SET setting_value = jsonb_set(setting_value::jsonb, '{bgColor}', '"#800020"'::jsonb),
+         updated_at = CURRENT_TIMESTAMP
+     WHERE setting_key = 'offer_bar'
+       AND LOWER(COALESCE(setting_value::jsonb->>'bgColor', '')) IN ('#e60e8c', '#c90a78', '#e84fa5', '#d94696', '#ff2d78', '#d00a52')`
+  );
   console.log('✅ Synchronized store_settings table in database');
 
   // 4. Seed / Upsert Dynamic Site Content (Timeline, Ingredients, How-To, Badges)

@@ -31,19 +31,19 @@ export function ToastProvider({ children }) {
               toast.type === 'success'
                 ? 'bg-[#38283D]/95 text-white border-brand-primaryPink/40'
                 : toast.type === 'error'
-                ? 'bg-rose-900/95 text-white border-rose-500/40'
+                ? 'bg-burgundy-900/95 text-white border-burgundy-500/40'
                 : 'bg-[#5F3F68]/95 text-white border-brand-gold/40'
             }`}
           >
             <div className="flex items-center space-x-3">
               {toast.type === 'success' && <CheckCircle2 className="w-5 h-5 text-brand-primaryPink flex-shrink-0" />}
-              {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-rose-300 flex-shrink-0" />}
+              {toast.type === 'error' && <AlertCircle className="w-5 h-5 text-burgundy-300 flex-shrink-0" />}
               {toast.type === 'info' && <Info className="w-5 h-5 text-brand-gold flex-shrink-0" />}
               <span>{toast.message}</span>
             </div>
             <button
               onClick={() => removeToast(toast.id)}
-              className="ml-3 text-pink-200/70 hover:text-white transition-colors"
+              className="ml-3 text-burgundy-200/70 hover:text-white transition-colors"
             >
               <X className="w-4 h-4" />
             </button>

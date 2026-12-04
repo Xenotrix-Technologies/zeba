@@ -7,7 +7,7 @@ import SEO from '../components/SEO';
 export default function About() {
   const { settings } = useStoreSettings();
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] py-12 sm:py-16">
       <SEO
         title="About ZEBA | Redefining Natural Menstrual Wellness in India"
         description="Learn how ZEBA is empowering women across India with natural, air-activated mineral heat therapy for menstrual cramps. 100% drug-free, safe, and discreet."
@@ -94,7 +94,7 @@ export default function About() {
               <Eye className="w-6 h-6" />
             </div>
             <h3 className="font-display font-extrabold text-2xl text-white">Our Vision</h3>
-            <p className="text-xs sm:text-sm text-pink-100/80 leading-relaxed">
+            <p className="text-xs sm:text-sm text-burgundy-100/80 leading-relaxed">
               A world where periods never pause life's ambitions. We envision ZEBA as the gold standard in modern feminine wellness, combining thoughtful design with honest, dependable care.
             </p>
           </div>
@@ -111,7 +111,7 @@ export default function About() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-2 p-5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20">
+            <div className="space-y-2 p-5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20">
               <ShieldCheck className="w-6 h-6 text-brand-brightPink" />
               <h4 className="font-bold text-sm text-brand-deepPurple">Skin-First Safety</h4>
               <p className="text-xs text-[#805A82]">
@@ -119,7 +119,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="space-y-2 p-5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20">
+            <div className="space-y-2 p-5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20">
               <Sparkles className="w-6 h-6 text-brand-gold" />
               <h4 className="font-bold text-sm text-brand-deepPurple">Pocket-Sized Convenience</h4>
               <p className="text-xs text-[#805A82]">
@@ -127,7 +127,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="space-y-2 p-5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20">
+            <div className="space-y-2 p-5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20">
               <Users className="w-6 h-6 text-emerald-600" />
               <h4 className="font-bold text-sm text-brand-deepPurple">Customer-Centric Care</h4>
               <p className="text-xs text-[#805A82]">

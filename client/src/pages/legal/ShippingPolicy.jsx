@@ -9,7 +9,7 @@ export default function ShippingPolicy() {
   const standardFee = settings.commerce?.standardShippingFee;
 
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] py-12 sm:py-16">
       <SEO
         title="Shipping & Discreet Delivery Policy | ZEBA Period Care"
         description="ZEBA ships pan-India in 100% plain, unmarked discreet packaging. Learn about shipping rates, courier tracking milestones, and delivery timelines."

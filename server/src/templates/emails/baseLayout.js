@@ -27,7 +27,7 @@ export function renderEmailLayout({
 
   const ctaButtonHtml = ctaText && ctaUrl ? `
     <div style="text-align: center; margin: 32px 0 20px 0;">
-      <a href="${ctaUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #FF2D78 0%, #D00A52 100%); color: #FFFFFF; text-decoration: none; padding: 14px 36px; border-radius: 12px; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; box-shadow: 0 4px 14px rgba(255, 45, 120, 0.35); text-align: center;">
+      <a href="${ctaUrl}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #800020 0%, #5C0017 100%); color: #FFFFFF; text-decoration: none; padding: 14px 36px; border-radius: 12px; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; box-shadow: 0 4px 14px rgba(128, 0, 32, 0.35); text-align: center;">
         ${ctaText} &rarr;
       </a>
       ${secondaryCtaText && secondaryCtaUrl ? `
@@ -95,7 +95,7 @@ export function renderEmailLayout({
                 ${ctaButtonHtml}
 
                 ${footerNote ? `
-                  <div style="background-color: #FFF5F7; border-left: 3px solid #FF2D78; padding: 14px 16px; border-radius: 8px; margin-top: 24px; font-size: 12px; color: #718096; line-height: 1.5;">
+                  <div style="background-color: #FDF7F8; border-left: 3px solid #800020; padding: 14px 16px; border-radius: 8px; margin-top: 24px; font-size: 12px; color: #718096; line-height: 1.5;">
                     ${footerNote}
                   </div>
                 ` : ''}
@@ -114,7 +114,7 @@ export function renderEmailLayout({
                       <p style="margin: 0; font-size: 12px; color: #718096;">
                         💬 WhatsApp: <a href="https://wa.me/${whatsappDisplay.replace(/[^0-9]/g, '')}" target="_blank" style="color: #2F855A; font-weight: 700; text-decoration: none;">${whatsappDisplay}</a>
                         &nbsp;&bull;&nbsp;
-                        ✉️ Email: <a href="mailto:${supportEmail}" style="color: #FF2D78; text-decoration: none; font-weight: 600;">${supportEmail}</a>
+                        ✉️ Email: <a href="mailto:${supportEmail}" style="color: #800020; text-decoration: none; font-weight: 600;">${supportEmail}</a>
                       </p>
                     </td>
                   </tr>

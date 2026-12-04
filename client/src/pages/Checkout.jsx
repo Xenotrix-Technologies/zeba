@@ -405,7 +405,7 @@ export default function Checkout() {
           }
         },
         theme: {
-          color: '#E84FA5'
+          color: '#800020'
         }
       };
 
@@ -479,7 +479,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="bg-[#FFF5FA] py-10 sm:py-14">
+    <div className="bg-[#FDF7F8] py-10 sm:py-14">
       <SEO title="Secure Checkout" noindex={true} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -923,7 +923,7 @@ export default function Checkout() {
                   </span>
                 </button>
 
-                <div className="p-3.5 rounded-2xl bg-[#FFF5FA] border border-brand-primaryPink/20 text-center space-y-1 text-[11px] text-[#805A82]">
+                <div className="p-3.5 rounded-2xl bg-[#FDF7F8] border border-brand-primaryPink/20 text-center space-y-1 text-[11px] text-[#805A82]">
                   <div className="flex items-center justify-center space-x-1.5 font-semibold text-brand-deepPurple">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
                     <span>

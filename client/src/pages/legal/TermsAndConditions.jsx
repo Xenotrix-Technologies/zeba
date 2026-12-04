@@ -4,7 +4,7 @@ import SEO from '../../components/SEO';
 
 export default function TermsAndConditions() {
   return (
-    <div className="bg-[#FFF5FA] py-12 sm:py-16">
+    <div className="bg-[#FDF7F8] py-12 sm:py-16">
       <SEO
         title="Terms & Conditions | ZEBA Period Care"
         description="Read the official Terms and Conditions governing use of the ZEBA online storefront and purchase of ZEBA wellness products."

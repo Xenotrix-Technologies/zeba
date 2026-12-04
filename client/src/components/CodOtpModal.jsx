@@ -318,7 +318,7 @@ export default function CodOtpModal({
           </div>
         </form>
 
-        <p className="text-[11px] text-center text-pink-900/60 leading-tight">
+        <p className="text-[11px] text-center text-burgundy-950/60 leading-tight">
           🔒 Secure 256-bit encrypted verification. We never share your details with third parties.
         </p>
       </div>
