@@ -29,6 +29,8 @@ function generateOrderNumber() {
 }
 
 let isCodSchemaReady = false;
+const OTP_COOLDOWN_SECONDS = 60;
+const inFlightOtpSends = new Set();
 
 /**
  * Self-healing database schema verification.
@@ -171,84 +173,180 @@ export async function sendCodOtp(req, res, next) {
     const clientIp = req.headers['x-forwarded-for']?.split(',')[0].trim() || req.ip || '127.0.0.1';
     const userAgent = req.headers['user-agent'] || '';
 
-    // 3. Rate Limiting & Cooldown Check (Applies only to unverified & unused OTPs)
-    const recentOtpRes = await codQuery(
-      `SELECT id, created_at
-       FROM cod_otp_verifications
-       WHERE email = $1 AND used = false AND verified = false AND created_at > NOW() - INTERVAL '50 seconds'
-       ORDER BY created_at DESC LIMIT 1`,
-      [cleanEmail]
-    );
-
-    if (recentOtpRes.rows.length > 0) {
-      const createdAt = new Date(recentOtpRes.rows[0].created_at).getTime();
-      const remainingSeconds = Math.max(1, Math.ceil((createdAt + 60000 - Date.now()) / 1000));
+    // Prevent concurrent duplicate requests from bypassing cooldown
+    if (inFlightOtpSends.has(cleanEmail)) {
       return res.status(429).json({
         success: false,
-        message: `Please wait ${remainingSeconds} second${remainingSeconds === 1 ? '' : 's'} before requesting another verification code.`,
-        cooldownSeconds: remainingSeconds
+        message: 'Please wait before requesting another OTP.',
+        cooldownSeconds: OTP_COOLDOWN_SECONDS,
+        cooldownEndsAt: new Date(Date.now() + OTP_COOLDOWN_SECONDS * 1000).toISOString(),
+        serverTime: new Date().toISOString()
       });
     }
 
-    // 4. Abuse Prevention: Max 10 active OTP requests per email in 15 minutes
-    const abuseRes = await codQuery(
-      `SELECT COUNT(*) AS total
+    inFlightOtpSends.add(cleanEmail);
+    try {
+      // 3. Rate Limiting & Cooldown Check (Strict 60-second server-side enforcement)
+      const recentOtpRes = await codQuery(
+        `SELECT id,
+                created_at,
+                (created_at + INTERVAL '60 seconds') AS cooldown_ends_at,
+                NOW() AS server_now,
+                CEIL(EXTRACT(EPOCH FROM ((created_at + INTERVAL '60 seconds') - NOW())))::INTEGER AS remaining_seconds
+         FROM cod_otp_verifications
+         WHERE email = $1
+           AND used = false
+           AND verified = false
+           AND created_at > NOW() - INTERVAL '60 seconds'
+         ORDER BY created_at DESC LIMIT 1`,
+        [cleanEmail]
+      );
+
+      if (recentOtpRes.rows.length > 0) {
+        const row = recentOtpRes.rows[0];
+        const remainingSeconds = Math.min(OTP_COOLDOWN_SECONDS, Math.max(1, parseInt(row.remaining_seconds, 10) || OTP_COOLDOWN_SECONDS));
+        return res.status(429).json({
+          success: false,
+          message: 'Please wait before requesting another OTP.',
+          cooldownSeconds: remainingSeconds,
+          cooldownEndsAt: new Date(row.cooldown_ends_at).toISOString(),
+          serverTime: new Date(row.server_now).toISOString()
+        });
+      }
+
+      // 4. Abuse Prevention: Max 10 active OTP requests per email in 15 minutes
+      const abuseRes = await codQuery(
+        `SELECT COUNT(*) AS total
+         FROM cod_otp_verifications
+         WHERE email = $1 AND used = false AND created_at > NOW() - INTERVAL '15 minutes'`,
+        [cleanEmail]
+      );
+
+      const recentCount = parseInt(abuseRes.rows[0]?.total || 0, 10);
+      if (recentCount >= 10) {
+        return res.status(429).json({
+          success: false,
+          message: 'Too many verification code requests for this email. For security, please wait 15 minutes before trying again.'
+        });
+      }
+
+      // 5. Invalidate previous unconfirmed OTP sessions for this email address
+      await codQuery(
+        `UPDATE cod_otp_verifications
+         SET expires_at = NOW(), token_expires_at = NOW(), updated_at = NOW()
+         WHERE email = $1 AND used = false`,
+        [cleanEmail]
+      );
+
+      // 6. Generate cryptographically secure 6-digit OTP
+      const rawOtp = crypto.randomInt(100000, 1000000).toString();
+      const salt = crypto.randomBytes(16).toString('hex');
+      const otpHash = crypto.createHash('sha256').update(rawOtp + salt).digest('hex');
+      const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes validity
+
+      // Store secure record
+      const insertRes = await codQuery(
+        `INSERT INTO cod_otp_verifications (
+           email, otp_hash, salt, expires_at, ip_address, user_agent
+         ) VALUES ($1, $2, $3, $4, $5, $6)
+         RETURNING id, created_at, (created_at + INTERVAL '60 seconds') AS cooldown_ends_at, NOW() AS server_now`,
+        [cleanEmail, otpHash, salt, expiresAt, clientIp, userAgent]
+      );
+
+      const insertedRow = insertRes.rows[0];
+
+      // 7. Dispatch OTP Email using existing Nodemailer configuration
+      const emailResult = await sendCodOtpEmail({
+        to: cleanEmail,
+        otp: rawOtp,
+        customerName: customer.name.trim()
+      });
+
+      if (!emailResult?.success && process.env.NODE_ENV !== 'test') {
+        console.error(`[COD OTP] Email dispatch failure for [${cleanEmail}]:`, emailResult?.error);
+        if (insertedRow?.id) {
+          await codQuery(`DELETE FROM cod_otp_verifications WHERE id = $1`, [insertedRow.id]);
+        }
+        return res.status(502).json({
+          success: false,
+          message: 'Failed to deliver OTP to your email address. Please verify your email or try again in a few moments.'
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: 'A 6-digit verification code has been sent to your email address.',
+        emailMasked: maskEmail(cleanEmail),
+        cooldownSeconds: OTP_COOLDOWN_SECONDS,
+        cooldownEndsAt: insertedRow?.cooldown_ends_at
+          ? new Date(insertedRow.cooldown_ends_at).toISOString()
+          : new Date(Date.now() + OTP_COOLDOWN_SECONDS * 1000).toISOString(),
+        serverTime: insertedRow?.server_now
+          ? new Date(insertedRow.server_now).toISOString()
+          : new Date().toISOString(),
+        expiresInSeconds: 300
+      });
+    } finally {
+      inFlightOtpSends.delete(cleanEmail);
+    }
+  } catch (err) {
+    next(err);
+  }
+}
+
+/**
+ * GET /api/orders/cod/otp-status?email=...
+ * Returns authoritative server-side cooldown & active OTP status without exposing any sensitive data.
+ */
+export async function getCodOtpStatus(req, res, next) {
+  try {
+    await ensureCodSchema();
+
+    const email = String(req.query.email || '').trim();
+    if (!email || !isValidEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Valid email is required.'
+      });
+    }
+
+    const cleanEmail = email.toLowerCase();
+    const statusRes = await codQuery(
+      `SELECT created_at,
+              expires_at,
+              (created_at + INTERVAL '60 seconds') AS cooldown_ends_at,
+              NOW() AS server_now,
+              GREATEST(0, CEIL(EXTRACT(EPOCH FROM ((created_at + INTERVAL '60 seconds') - NOW()))))::INTEGER AS cooldown_seconds,
+              GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (expires_at - NOW()))))::INTEGER AS expires_in_seconds
        FROM cod_otp_verifications
-       WHERE email = $1 AND used = false AND created_at > NOW() - INTERVAL '15 minutes'`,
+       WHERE email = $1 AND used = false AND verified = false
+       ORDER BY created_at DESC
+       LIMIT 1`,
       [cleanEmail]
     );
 
-    const recentCount = parseInt(abuseRes.rows[0]?.total || 0, 10);
-    if (recentCount >= 10) {
-      return res.status(429).json({
-        success: false,
-        message: 'Too many verification code requests for this email. For security, please wait 15 minutes before trying again.'
+    if (statusRes.rows.length === 0) {
+      return res.json({
+        success: true,
+        activeOtp: false,
+        cooldownSeconds: 0,
+        cooldownEndsAt: null,
+        serverTime: new Date().toISOString(),
+        expiresInSeconds: 0
       });
     }
 
-    // 5. Invalidate previous unconfirmed OTP sessions for this email address
-    await codQuery(
-      `UPDATE cod_otp_verifications
-       SET expires_at = NOW(), token_expires_at = NOW(), updated_at = NOW()
-       WHERE email = $1 AND used = false`,
-      [cleanEmail]
-    );
-
-    // 6. Generate cryptographically secure 6-digit OTP
-    const rawOtp = crypto.randomInt(100000, 1000000).toString();
-    const salt = crypto.randomBytes(16).toString('hex');
-    const otpHash = crypto.createHash('sha256').update(rawOtp + salt).digest('hex');
-    const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes validity
-
-    // Store secure record
-    await codQuery(
-      `INSERT INTO cod_otp_verifications (
-         email, otp_hash, salt, expires_at, ip_address, user_agent
-       ) VALUES ($1, $2, $3, $4, $5, $6)`,
-      [cleanEmail, otpHash, salt, expiresAt, clientIp, userAgent]
-    );
-
-    // 7. Dispatch OTP Email using existing Nodemailer configuration
-    const emailResult = await sendCodOtpEmail({
-      to: cleanEmail,
-      otp: rawOtp,
-      customerName: customer.name.trim()
-    });
-
-    if (!emailResult?.success && process.env.NODE_ENV !== 'test') {
-      console.error(`[COD OTP] Email dispatch failure for [${cleanEmail}]:`, emailResult?.error);
-      return res.status(502).json({
-        success: false,
-        message: 'Failed to deliver OTP to your email address. Please verify your email or try again in a few moments.'
-      });
-    }
+    const row = statusRes.rows[0];
+    const cooldownSeconds = Math.min(OTP_COOLDOWN_SECONDS, Math.max(0, parseInt(row.cooldown_seconds, 10) || 0));
+    const expiresInSeconds = Math.max(0, parseInt(row.expires_in_seconds, 10) || 0);
 
     return res.json({
       success: true,
-      message: 'A 6-digit verification code has been sent to your email address.',
-      emailMasked: maskEmail(cleanEmail),
-      cooldownSeconds: 60,
-      expiresInSeconds: 300
+      activeOtp: expiresInSeconds > 0,
+      cooldownSeconds,
+      cooldownEndsAt: cooldownSeconds > 0 ? new Date(row.cooldown_ends_at).toISOString() : null,
+      serverTime: new Date(row.server_now).toISOString(),
+      expiresInSeconds
     });
   } catch (err) {
     next(err);
