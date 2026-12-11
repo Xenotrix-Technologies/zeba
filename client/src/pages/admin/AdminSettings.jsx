@@ -31,7 +31,7 @@ export default function AdminSettings() {
   const [brandForm, setBrandForm] = useState({
     brandName: 'ZEBA',
     brandFullName: 'ZEBA Period Care',
-    legalEntityName: 'ZEBA Wellness Technologies Private Limited',
+    legalEntityName: 'ZEBA Earth',
     tagline: 'Fast-Acting Natural Heat Therapy for Period Cramp Relief',
     description: 'Ultra-thin, air-activated natural warming pads providing up to 8 hours of discreet, soothing menstrual cramp comfort on the go.',
     websiteUrl: 'https://www.zebaofficial.in'

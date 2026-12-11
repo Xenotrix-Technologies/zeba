@@ -51,7 +51,7 @@ export async function getPublicSettings(req, res, next) {
         brandName: brand.brandName || 'ZEBA',
         brandFullName: brand.brandFullName || 'ZEBA Period Care',
         logoUrl: brand.logoUrl || '/images/zeba-logo.png',
-        legalEntityName: brand.legalEntityName || 'ZEBA Wellness Technologies Private Limited',
+        legalEntityName: brand.legalEntityName || 'ZEBA Earth',
         tagline: brand.tagline || 'Fast-Acting Natural Heat Therapy for Period Cramp Relief',
         description: brand.description || 'Ultra-thin, air-activated natural warming pads providing up to 8 hours of discreet, soothing menstrual cramp comfort on the go.',
         establishedYear: brand.establishedYear || 2026,
