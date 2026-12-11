@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Lock, ShieldCheck, CreditCard, Banknote, CheckCircle2, Sparkles, Plus, Minus, Mail } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -10,6 +10,14 @@ import CustomerAuthModal from '../components/CustomerAuthModal';
 import CodOtpModal from '../components/CodOtpModal';
 import SEO from '../components/SEO';
 import { trackInitiateCheckout } from '../utils/metaPixel';
+import {
+  computeCooldownEndMs,
+  getRemainingCooldownSeconds,
+  getStoredCheckoutOtpSession,
+  saveCheckoutOtpSession,
+  clearCheckoutOtpSession,
+  setStoredCooldownEndMs
+} from '../utils/otpCooldown';
 
 const loadRazorpayScript = () => {
   return new Promise((resolve) => {
@@ -74,7 +82,10 @@ export default function Checkout() {
     }
   }, [checkoutItems?.length]);
 
-  const [formData, setFormData] = useState({
+  const savedOtpSessionRef = useRef(getStoredCheckoutOtpSession());
+  const codInitiateLockRef = useRef(false);
+
+  const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
     phone: '',
@@ -85,18 +96,67 @@ export default function Checkout() {
     state: '',
     pincode: '',
     country: 'India',
-    notes: ''
-  });
+    notes: '',
+    ...(savedOtpSessionRef.current?.formData || {})
+  }));
 
-  const [paymentMethod, setPaymentMethod] = useState('razorpay'); // 'razorpay' | 'cod'
+  const [paymentMethod, setPaymentMethod] = useState(
+    () => savedOtpSessionRef.current?.paymentMethod || 'razorpay'
+  ); // 'razorpay' | 'cod'
   const [loading, setLoading] = useState(false);
   const [razorpayOrder, setRazorpayOrder] = useState(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
 
   // COD Email OTP Verification State
-  const [showCodOtpModal, setShowCodOtpModal] = useState(false);
-  const [codMaskedEmail, setCodMaskedEmail] = useState('');
-  const [codCooldown, setCodCooldown] = useState(60);
+  const [showCodOtpModal, setShowCodOtpModal] = useState(
+    () => Boolean(savedOtpSessionRef.current?.showCodOtpModal && savedOtpSessionRef.current?.formData?.email)
+  );
+  const [codMaskedEmail, setCodMaskedEmail] = useState(
+    () => savedOtpSessionRef.current?.formData?.email || ''
+  );
+  const [codCooldownEndsAt, setCodCooldownEndsAt] = useState(
+    () => Number(savedOtpSessionRef.current?.cooldownEndsAt || 0)
+  );
+  const [codCooldown, setCodCooldown] = useState(
+    () => getRemainingCooldownSeconds(Number(savedOtpSessionRef.current?.cooldownEndsAt || 0))
+  );
+  const [codOtpExpiresAt, setCodOtpExpiresAt] = useState(
+    () => Number(savedOtpSessionRef.current?.otpExpiresAt || 0)
+  );
+  const [codModalError, setCodModalError] = useState('');
+
+  // Persist checkout & OTP modal state across page refreshes and navigation
+  useEffect(() => {
+    if (checkoutItems.length === 0) return;
+    saveCheckoutOtpSession({
+      formData,
+      paymentMethod,
+      showCodOtpModal,
+      cooldownEndsAt: codCooldownEndsAt,
+      otpExpiresAt: codOtpExpiresAt
+    });
+  }, [checkoutItems.length, formData, paymentMethod, showCodOtpModal, codCooldownEndsAt, codOtpExpiresAt]);
+
+  // On mount with restored OTP modal, validate active OTP session with server
+  useEffect(() => {
+    const email = savedOtpSessionRef.current?.formData?.email?.trim();
+    if (!savedOtpSessionRef.current?.showCodOtpModal || !email) return;
+
+    api.get(`/orders/cod/otp-status?email=${encodeURIComponent(email)}`, { noCache: true })
+      .then((res) => {
+        if (!res?.success) return;
+        const endMs = computeCooldownEndMs(res);
+        setStoredCooldownEndMs(email, endMs);
+        setCodCooldownEndsAt(endMs);
+        setCodCooldown(getRemainingCooldownSeconds(endMs));
+        if (!res.activeOtp) {
+          setShowCodOtpModal(false);
+        } else if (res.expiresInSeconds > 0) {
+          setCodOtpExpiresAt(Date.now() + res.expiresInSeconds * 1000);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (isCustomerAuthenticated && customer) {
@@ -211,6 +271,8 @@ export default function Checkout() {
    * Send 6-digit OTP to customer's email for Cash on Delivery verification
    */
   const initiateCodOtp = async () => {
+    if (codInitiateLockRef.current || loading) return;
+    codInitiateLockRef.current = true;
     setLoading(true);
     try {
       const orderPayload = {
@@ -232,20 +294,41 @@ export default function Checkout() {
       };
 
       const res = await api.post('/orders/cod/send-otp', orderPayload);
-      if (!res.success) {
-        throw new Error(res.message || 'Failed to dispatch verification code.');
+      if (!res?.success) {
+        throw new Error(res?.message || 'Failed to dispatch verification code.');
       }
 
+      const endMs = computeCooldownEndMs({
+        cooldownSeconds: res.cooldownSeconds || 60,
+        cooldownEndsAt: res.cooldownEndsAt,
+        serverTime: res.serverTime
+      });
+      setStoredCooldownEndMs(formData.email, endMs);
       setCodMaskedEmail(res.emailMasked || formData.email);
+      setCodCooldownEndsAt(endMs);
       setCodCooldown(res.cooldownSeconds || 60);
+      setCodOtpExpiresAt(Date.now() + (res.expiresInSeconds || 300) * 1000);
+      setCodModalError('');
       setShowCodOtpModal(true);
       addToast('A 6-digit verification code has been sent to your email.', 'info');
     } catch (err) {
       console.error('[COD OTP Error]', err);
-      const msg = err.response?.data?.message || err.message || 'Failed to send verification code. Please check your email or try again.';
+      const errData = err.response?.data || err.data;
+      const msg = errData?.message || err.message || 'Failed to send verification code. Please check your email or try again.';
+
+      if (errData?.cooldownSeconds > 0 || errData?.cooldownEndsAt) {
+        const endMs = computeCooldownEndMs(errData);
+        setStoredCooldownEndMs(formData.email, endMs);
+        setCodCooldownEndsAt(endMs);
+        setCodCooldown(getRemainingCooldownSeconds(endMs));
+        setCodModalError(msg);
+        setShowCodOtpModal(true);
+      }
+
       addToast(msg, 'error');
     } finally {
       setLoading(false);
+      codInitiateLockRef.current = false;
     }
   };
 
@@ -281,6 +364,7 @@ export default function Checkout() {
       }
 
       setShowCodOtpModal(false);
+      clearCheckoutOtpSession(formData.email);
 
       if (isBuyNow) {
         clearBuyNow();
@@ -978,11 +1062,20 @@ export default function Checkout() {
       {/* Cash on Delivery Email OTP Verification Modal */}
       <CodOtpModal
         isOpen={showCodOtpModal}
-        onClose={() => setShowCodOtpModal(false)}
+        onClose={() => {
+          setCodModalError('');
+          setShowCodOtpModal(false);
+        }}
         email={formData.email}
         customerName={formData.name}
         totalAmount={totalAmount}
         initialCooldown={codCooldown}
+        cooldownEndsAt={codCooldownEndsAt}
+        initialError={codModalError}
+        onCooldownSync={(endMs) => {
+          setCodCooldownEndsAt(endMs);
+          setCodCooldown(getRemainingCooldownSeconds(endMs));
+        }}
         onResendOtp={async () => {
           const res = await api.post('/orders/cod/send-otp', {
             items: checkoutItems.map(i => ({ productId: i.id, quantity: i.quantity })),
@@ -1001,6 +1094,9 @@ export default function Checkout() {
               country: formData.country || 'India'
             }
           });
+          if (res?.success) {
+            setCodOtpExpiresAt(Date.now() + (res.expiresInSeconds || 300) * 1000);
+          }
           return res;
         }}
         onVerifySuccess={handleCodConfirmOrder}

@@ -513,7 +513,7 @@ export async function seedDatabase() {
   // 6. Seed / Upsert Authentic Customer Reviews & Testimonials
   const sampleReviews = [
     {
-      author_name: 'Ananya Sharma',
+      author_name: 'Ananya',
       rating: 5,
       title: 'Life Saver During Long Work Days!',
       comment: 'I usually have crippling cramps on day 1 and 2. ZEBA is so discreet under my formal pants and keeps warming for more than 8 hours straight. Completely replaced my bulky hot water bag.',

@@ -80,6 +80,8 @@ describe('Cash on Delivery (COD) Email OTP Verification & Security Tests', () =>
     const data = await res.json();
     assert.equal(data.success, true);
     assert.equal(data.cooldownSeconds, 60);
+    assert.ok(data.cooldownEndsAt, 'Server cooldownEndsAt timestamp must be returned');
+    assert.ok(data.serverTime, 'Server timestamp must be returned');
     assert.ok(data.emailMasked);
     assert.equal(data.otp, undefined, 'OTP must never be exposed in client response');
 
@@ -112,7 +114,9 @@ describe('Cash on Delivery (COD) Email OTP Verification & Security Tests', () =>
     assert.equal(res.status, 429);
     const data = await res.json();
     assert.equal(data.success, false);
+    assert.equal(data.message, 'Please wait before requesting another OTP.');
     assert.ok(data.cooldownSeconds > 0 && data.cooldownSeconds <= 60);
+    assert.ok(data.cooldownEndsAt);
   });
 
   test('4. Incorrect OTP increments failed attempts and returns remaining count', async () => {
@@ -361,5 +365,94 @@ describe('Cash on Delivery (COD) Email OTP Verification & Security Tests', () =>
     assert.equal(data.order.paymentMethod, 'Cash on Delivery');
     assert.equal(data.order.paymentStatus, 'pending');
     assert.equal(data.order.codHandlingFee, 20.00);
+  });
+
+  test('11. Enforces full 60-second window (blocks at 55s, allows at 61s) and exposes GET /api/orders/cod/otp-status', async () => {
+    const cooldownEmail = 'cooldown_60_' + Date.now() + '@example.com';
+
+    // Insert OTP created 55 seconds ago (still inside 60s cooldown)
+    await query(
+      `INSERT INTO cod_otp_verifications (email, otp_hash, salt, expires_at, created_at)
+       VALUES ($1, 'hash', 'salt', NOW() + INTERVAL '4 minutes', NOW() - INTERVAL '55 seconds')`,
+      [cooldownEmail]
+    );
+
+    // Status endpoint must reflect remaining ~5s cooldown
+    const statusRes = await fetch(`${baseUrl}/api/orders/cod/otp-status?email=${encodeURIComponent(cooldownEmail)}`);
+    assert.equal(statusRes.status, 200);
+    const statusData = await statusRes.json();
+    assert.equal(statusData.success, true);
+    assert.equal(statusData.activeOtp, true);
+    assert.ok(statusData.cooldownSeconds >= 1 && statusData.cooldownSeconds <= 6);
+    assert.ok(statusData.cooldownEndsAt);
+    assert.equal(statusData.otp, undefined);
+
+    // Resend attempt at 55s must be blocked with 429
+    const blockedRes = await fetch(`${baseUrl}/api/orders/cod/send-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-bypass-rate-limit': '1' },
+      body: JSON.stringify({
+        items: testItems,
+        customer: { ...testCustomer, email: cooldownEmail },
+        address: testAddress
+      })
+    });
+    assert.equal(blockedRes.status, 429);
+    const blockedData = await blockedRes.json();
+    assert.equal(blockedData.success, false);
+    assert.equal(blockedData.message, 'Please wait before requesting another OTP.');
+    assert.ok(blockedData.cooldownSeconds >= 1 && blockedData.cooldownSeconds <= 6);
+
+    // Age record to 61 seconds ago (cooldown expired)
+    await query(
+      `UPDATE cod_otp_verifications
+       SET created_at = NOW() - INTERVAL '61 seconds'
+       WHERE email = $1`,
+      [cooldownEmail]
+    );
+
+    // Status endpoint should now report 0s cooldown
+    const expiredStatusRes = await fetch(`${baseUrl}/api/orders/cod/otp-status?email=${encodeURIComponent(cooldownEmail)}`);
+    assert.equal(expiredStatusRes.status, 200);
+    const expiredStatusData = await expiredStatusRes.json();
+    assert.equal(expiredStatusData.cooldownSeconds, 0);
+    assert.equal(expiredStatusData.cooldownEndsAt, null);
+
+    // Resend attempt after 61s must succeed and restart 60s cooldown
+    const allowedRes = await fetch(`${baseUrl}/api/orders/cod/send-otp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-bypass-rate-limit': '1' },
+      body: JSON.stringify({
+        items: testItems,
+        customer: { ...testCustomer, email: cooldownEmail },
+        address: testAddress
+      })
+    });
+    assert.equal(allowedRes.status, 200);
+    const allowedData = await allowedRes.json();
+    assert.equal(allowedData.success, true);
+    assert.equal(allowedData.cooldownSeconds, 60);
+    assert.ok(allowedData.cooldownEndsAt);
+  });
+
+  test('12. Blocks concurrent duplicate OTP requests for the same email', async () => {
+    const raceEmail = 'race_' + Date.now() + '@example.com';
+    const reqInit = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-bypass-rate-limit': '1' },
+      body: JSON.stringify({
+        items: testItems,
+        customer: { ...testCustomer, email: raceEmail },
+        address: testAddress
+      })
+    };
+
+    const [r1, r2] = await Promise.all([
+      fetch(`${baseUrl}/api/orders/cod/send-otp`, reqInit),
+      fetch(`${baseUrl}/api/orders/cod/send-otp`, reqInit)
+    ]);
+
+    const statuses = [r1.status, r2.status].sort();
+    assert.deepEqual(statuses, [200, 429]);
   });
 });

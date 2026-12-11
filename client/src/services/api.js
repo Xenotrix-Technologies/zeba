@@ -107,7 +107,11 @@ api.interceptors.response.use(
         message = error.message || 'An unexpected error occurred.';
       }
     }
-    return Promise.reject(new Error(message));
+    const rejectedError = new Error(message);
+    rejectedError.response = error.response;
+    rejectedError.data = error.response?.data;
+    rejectedError.status = error.response?.status;
+    return Promise.reject(rejectedError);
   }
 );
 

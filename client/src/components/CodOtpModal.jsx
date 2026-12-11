@@ -1,6 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Mail, ShieldCheck, ArrowRight, RotateCw, X, AlertCircle, CheckCircle2, Lock } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { Mail, ShieldCheck, ArrowRight, RotateCw, X, AlertCircle, CheckCircle2, Lock, Info } from 'lucide-react';
 import api from '../services/api';
+import {
+  computeCooldownEndMs,
+  getRemainingCooldownSeconds,
+  getStoredCooldownEndMs,
+  setStoredCooldownEndMs
+} from '../utils/otpCooldown';
 
 /**
  * Mask an email address for privacy (e.g. s***y@gmail.com)
@@ -24,44 +30,106 @@ export default function CodOtpModal({
   totalAmount = 0,
   onVerifySuccess,
   onResendOtp,
-  initialCooldown = 60
+  initialCooldown = 60,
+  cooldownEndsAt: propCooldownEndsAt = 0,
+  initialError = '',
+  onCooldownSync
 }) {
   const [otpDigits, setOtpDigits] = useState(['', '', '', '', '', '']);
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
-  const [cooldown, setCooldown] = useState(initialCooldown);
+  const [cooldownEndMs, setCooldownEndMs] = useState(0);
+  const [cooldown, setCooldown] = useState(0);
   const [attemptsRemaining, setAttemptsRemaining] = useState(null);
 
   const inputRefs = useRef([]);
+  const resendLockRef = useRef(false);
 
-  // Reset state when modal opens
-  useEffect(() => {
-    if (isOpen) {
-      setOtpDigits(['', '', '', '', '', '']);
-      setError('');
-      setSuccessMsg('');
-      setCooldown(initialCooldown);
-      setAttemptsRemaining(null);
-
-      // Auto-focus first input after animation
-      setTimeout(() => {
-        if (inputRefs.current[0]) {
-          inputRefs.current[0].focus();
-        }
-      }, 150);
+  const applyServerCooldown = useCallback((endMs) => {
+    setCooldownEndMs(endMs);
+    setCooldown(getRemainingCooldownSeconds(endMs));
+    if (email) {
+      setStoredCooldownEndMs(email, endMs);
     }
-  }, [isOpen, initialCooldown]);
+    if (onCooldownSync) {
+      onCooldownSync(endMs);
+    }
+  }, [email, onCooldownSync]);
 
-  // Cooldown countdown timer
+  // Initialize state and reconcile cooldown with server timestamp whenever modal opens
   useEffect(() => {
-    if (!isOpen || cooldown <= 0) return;
-    const timer = setInterval(() => {
-      setCooldown((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [isOpen, cooldown]);
+    if (!isOpen) return;
+
+    let cancelled = false;
+
+    setOtpDigits(['', '', '', '', '', '']);
+    setError(initialError || '');
+    setSuccessMsg('');
+    setAttemptsRemaining(null);
+
+    const storedEnd = getStoredCooldownEndMs(email);
+    const propEnd =
+      propCooldownEndsAt && propCooldownEndsAt > Date.now()
+        ? propCooldownEndsAt
+        : initialCooldown > 0
+          ? Date.now() + initialCooldown * 1000
+          : 0;
+    const immediateEnd = Math.max(storedEnd, propEnd);
+
+    setCooldownEndMs(immediateEnd);
+    setCooldown(getRemainingCooldownSeconds(immediateEnd));
+    if (email && immediateEnd > Date.now()) {
+      setStoredCooldownEndMs(email, immediateEnd);
+    }
+
+    // Focus first digit input smoothly
+    const focusTimer = setTimeout(() => {
+      if (inputRefs.current[0]) {
+        inputRefs.current[0].focus();
+      }
+    }, 150);
+
+    // Sync authoritative cooldown timestamp with backend
+    if (email && email.trim()) {
+      api.get(`/orders/cod/otp-status?email=${encodeURIComponent(email.trim())}`, { noCache: true })
+        .then((res) => {
+          if (cancelled || !res?.success) return;
+          const serverEndMs = computeCooldownEndMs(res);
+          applyServerCooldown(serverEndMs);
+        })
+        .catch(() => {
+          // Non-blocking: local stored/prop timestamp remains active
+        });
+    }
+
+    return () => {
+      cancelled = true;
+      clearTimeout(focusTimer);
+    };
+  }, [isOpen, email, initialCooldown, propCooldownEndsAt, initialError, applyServerCooldown]);
+
+  // Live 1-second timestamp-backed cooldown countdown (survives tab throttling & page refresh)
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const tick = () => {
+      const remaining = getRemainingCooldownSeconds(cooldownEndMs);
+      setCooldown(remaining);
+      return remaining > 0;
+    };
+
+    if (!tick()) return;
+
+    const interval = setInterval(() => {
+      if (!tick()) {
+        clearInterval(interval);
+      }
+    }, 250);
+
+    return () => clearInterval(interval);
+  }, [isOpen, cooldownEndMs]);
 
   if (!isOpen) return null;
 
@@ -74,6 +142,7 @@ export default function CodOtpModal({
 
     setLoading(true);
     setError('');
+    setSuccessMsg('');
 
     try {
       const res = await api.post('/orders/cod/verify-otp', {
@@ -81,17 +150,18 @@ export default function CodOtpModal({
         otp: targetOtp
       });
 
-      if (!res.success) {
-        throw new Error(res.message || 'OTP verification failed.');
+      if (!res?.success) {
+        throw new Error(res?.message || 'OTP verification failed.');
       }
 
       setSuccessMsg('Email verified! Placing your order...');
-      onVerifySuccess(res.verificationToken);
+      await onVerifySuccess(res.verificationToken);
     } catch (err) {
-      const msg = err.response?.data?.message || err.message || 'Incorrect verification code. Please check and try again.';
+      const errData = err.response?.data || err.data;
+      const msg = errData?.message || err.message || 'Incorrect verification code. Please check and try again.';
       setError(msg);
-      if (err.response?.data?.attemptsRemaining !== undefined) {
-        setAttemptsRemaining(err.response.data.attemptsRemaining);
+      if (errData?.attemptsRemaining !== undefined) {
+        setAttemptsRemaining(errData.attemptsRemaining);
       }
     } finally {
       setLoading(false);
@@ -150,40 +220,68 @@ export default function CodOtpModal({
   };
 
   const handleResend = async () => {
-    if (cooldown > 0 || resending) return;
+    if (resendLockRef.current || resending || loading) return;
+
+    const currentRemaining = getRemainingCooldownSeconds(cooldownEndMs);
+    if (currentRemaining > 0) {
+      setCooldown(currentRemaining);
+      setError('Please wait before requesting another OTP.');
+      return;
+    }
+
+    resendLockRef.current = true;
     setResending(true);
     setError('');
     setSuccessMsg('');
 
     try {
-      if (onResendOtp) {
-        await onResendOtp();
-      } else {
-        await api.post('/orders/cod/send-otp', {
-          customer: { email: email.trim() }
-        });
+      const res = onResendOtp
+        ? await onResendOtp()
+        : await api.post('/orders/cod/send-otp', {
+            customer: { email: email.trim(), name: customerName }
+          });
+
+      if (!res?.success) {
+        throw new Error(res?.message || 'Failed to resend OTP. Please try again.');
       }
 
+      const nextEndMs = computeCooldownEndMs({
+        cooldownSeconds: res.cooldownSeconds || 60,
+        cooldownEndsAt: res.cooldownEndsAt,
+        serverTime: res.serverTime
+      });
+
       setOtpDigits(['', '', '', '', '', '']);
-      setCooldown(60);
       setAttemptsRemaining(null);
+      applyServerCooldown(nextEndMs);
       setSuccessMsg('A fresh verification code has been sent to your email.');
 
       if (inputRefs.current[0]) {
         inputRefs.current[0].focus();
       }
     } catch (err) {
-      const msg = err.response?.data?.message || err.message || 'Failed to resend OTP. Please wait a moment.';
+      const errData = err.response?.data || err.data;
+      if (errData?.cooldownSeconds > 0 || errData?.cooldownEndsAt) {
+        const serverEndMs = computeCooldownEndMs(errData);
+        if (serverEndMs > Date.now()) {
+          applyServerCooldown(serverEndMs);
+        }
+      }
+      const msg = errData?.message || err.message || 'Please wait before requesting another OTP.';
       setError(msg);
+      setSuccessMsg('');
     } finally {
       setResending(false);
+      resendLockRef.current = false;
     }
   };
+
+  const isResendDisabled = cooldown > 0 || resending || loading;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
       <div
-        className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 border border-brand-primaryPink/30 shadow-2xl space-y-5"
+        className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 border border-brand-primaryPink/30 shadow-2xl space-y-5 max-h-[95vh] overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-labelledby="cod-otp-title"
@@ -219,7 +317,7 @@ export default function CodOtpModal({
 
         {/* Error / Success Alerts */}
         {error && (
-          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start space-x-2 animate-shake">
+          <div role="alert" className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start space-x-2 animate-shake">
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <div className="flex-1">
               <span>{error}</span>
@@ -233,14 +331,14 @@ export default function CodOtpModal({
         )}
 
         {successMsg && (
-          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2">
+          <div role="status" className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center space-x-2">
             <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {/* 6-Digit OTP Form */}
-        <form onSubmit={handleVerify} className="space-y-5">
+        <form onSubmit={handleVerify} className="space-y-4">
           <div className="flex items-center justify-center gap-2 sm:gap-2.5">
             {otpDigits.map((digit, idx) => (
               <input
@@ -255,36 +353,58 @@ export default function CodOtpModal({
                 onKeyDown={(e) => handleKeyDown(idx, e)}
                 disabled={loading}
                 autoComplete="one-time-code"
-                className={`w-11 h-13 sm:w-12 sm:h-14 text-center font-display font-black text-xl rounded-xl border-2 transition-all outline-none ${
+                aria-label={`OTP digit ${idx + 1}`}
+                className={`w-10 h-12 sm:w-12 sm:h-14 text-center font-display font-black text-lg sm:text-xl rounded-xl border-2 transition-all outline-none ${
                   digit
-                    ? 'border-brand-brightPink bg-[#FFF0F7] text-brand-deepPurple shadow-sm'
+                    ? 'border-brand-brightPink bg-burgundy-50 text-brand-deepPurple shadow-sm'
                     : 'border-brand-primaryPink/30 bg-white text-brand-deepPurple focus:border-brand-brightPink focus:ring-2 focus:ring-brand-pink/20'
                 }`}
               />
             ))}
           </div>
 
-          <div className="flex items-center justify-between text-xs text-[#805A82] px-1">
+          {/* OTP Spam Folder Notice */}
+          <div
+            role="note"
+            className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F4EDF6]/80 border border-brand-purple/20 text-[11px] sm:text-xs text-[#4A2F52] leading-relaxed"
+          >
+            <Info className="w-4 h-4 text-brand-deepPurple flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <p>
+              If you don&apos;t receive the OTP in your inbox, please check your{' '}
+              <strong className="font-bold text-brand-brightPink bg-burgundy-100/80 px-1.5 py-0.5 rounded">
+                Spam folder
+              </strong>
+              . If you still can&apos;t find it, try resending the OTP.
+            </p>
+          </div>
+
+          {/* Validity & Resend OTP Cooldown Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#805A82] px-1">
             <span className="flex items-center space-x-1">
               <Lock className="w-3 h-3 text-emerald-600" />
               <span>Valid for 5 mins</span>
             </span>
 
-            {cooldown > 0 ? (
-              <span className="text-brand-plum/70 font-semibold text-[11px]">
-                Resend code in <strong className="text-brand-brightPink">{cooldown}s</strong>
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={isResendDisabled}
+              aria-disabled={isResendDisabled}
+              className={`font-bold flex items-center space-x-1.5 transition-colors text-xs ${
+                isResendDisabled
+                  ? 'text-brand-plum/60 cursor-not-allowed opacity-80'
+                  : 'text-brand-brightPink hover:text-brand-deepPink hover:underline cursor-pointer'
+              }`}
+            >
+              <RotateCw className={`w-3.5 h-3.5 ${resending ? 'animate-spin' : ''}`} />
+              <span>
+                {resending
+                  ? 'Sending...'
+                  : cooldown > 0
+                    ? `Resend OTP in ${cooldown}s`
+                    : 'Resend OTP'}
               </span>
-            ) : (
-              <button
-                type="button"
-                onClick={handleResend}
-                disabled={resending || loading}
-                className="text-brand-brightPink hover:text-brand-deepPink font-bold flex items-center space-x-1 hover:underline transition-colors disabled:opacity-50"
-              >
-                <RotateCw className={`w-3 h-3 ${resending ? 'animate-spin' : ''}`} />
-                <span>{resending ? 'Sending...' : 'Resend OTP'}</span>
-              </button>
-            )}
+            </button>
           </div>
 
           {/* Action Buttons */}
