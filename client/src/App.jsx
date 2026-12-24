@@ -17,6 +17,7 @@ const Checkout = lazy(() => import('./pages/Checkout'));
 const OrderSuccess = lazy(() => import('./pages/OrderSuccess'));
 const OrderTracking = lazy(() => import('./pages/OrderTracking'));
 const Contact = lazy(() => import('./pages/Contact'));
+const Reviews = lazy(() => import('./pages/Reviews'));
 const CustomerLogin = lazy(() => import('./pages/CustomerLogin'));
 const CustomerAccount = lazy(() => import('./pages/CustomerAccount'));
 
@@ -94,6 +95,8 @@ export default function App() {
           <Route path="/track" element={<OrderTracking />} />
           <Route path="/track/:orderNumber" element={<OrderTracking />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/reviews" element={<Reviews />} />
+          <Route path="/review" element={<Reviews />} />
 
           {/* Customer Account Routes */}
           <Route path="/login" element={<CustomerLogin />} />

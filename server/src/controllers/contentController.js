@@ -61,17 +61,20 @@ export async function getFaqs(req, res, next) {
 export async function getReviews(req, res, next) {
   try {
     const { productId, featured } = req.query;
-    const conditions = ['is_approved = true'];
+    const conditions = ['r.is_approved = true'];
     const params = [];
 
-    if (productId) {
-      params.push(parseInt(productId, 10));
-      conditions.push(`product_id = $${params.length}`);
+    const parsedProductId = productId ? parseInt(productId, 10) : NaN;
+    if (!Number.isNaN(parsedProductId) && parsedProductId > 0) {
+      params.push(parsedProductId);
+      conditions.push(`(r.product_id = $${params.length} OR r.product_id IS NULL)`);
     }
 
     if (featured === 'true') {
-      conditions.push('is_featured = true');
+      conditions.push('r.is_featured = true');
     }
+
+    const whereClause = conditions.join(' AND ');
 
     // Parallelize reviews retrieval and rating aggregation queries
     const [result, aggResult] = await Promise.all([
@@ -81,20 +84,21 @@ export async function getReviews(req, res, next) {
                 p.name AS product_name
          FROM reviews r
          LEFT JOIN products p ON r.product_id = p.id
-         WHERE ${conditions.join(' AND ')}
+         WHERE ${whereClause}
          ORDER BY r.is_featured DESC, r.created_at DESC`,
         params
       ),
       query(
         `SELECT 
            COUNT(*) AS total_reviews,
-           COALESCE(AVG(rating), 5.0) AS average_rating
-         FROM reviews
-         WHERE is_approved = true`
+           COALESCE(AVG(r.rating), 5.0) AS average_rating
+         FROM reviews r
+         WHERE ${whereClause}`,
+        params
       )
     ]);
 
-    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+    res.setHeader('Cache-Control', 'public, max-age=10, s-maxage=60, stale-while-revalidate=120');
     res.json({
       success: true,
       count: result.rows.length,

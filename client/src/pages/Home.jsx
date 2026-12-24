@@ -799,6 +799,16 @@ export default function Home() {
                 </div>
               ))}
             </div>
+
+            <div className="text-center pt-2">
+              <Link
+                to="/reviews"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-deepPurple hover:bg-brand-brightPink text-white font-bold text-xs uppercase tracking-wider shadow-md transition-colors"
+              >
+                <Star className="w-4 h-4 fill-brand-gold text-brand-gold" />
+                <span>Write a Review / View All Reviews</span>
+              </Link>
+            </div>
           </div>
         </section>
       )}

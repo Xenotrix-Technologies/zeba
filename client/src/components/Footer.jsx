@@ -131,6 +131,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/reviews" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
+                  Customer Reviews
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-brand-primaryPink transition-colors text-burgundy-100/80">
                   Contact Us & B2B Inquiries
                 </Link>
@@ -219,39 +224,72 @@ export default function Footer() {
             <span className="hidden sm:inline-block w-px h-4 bg-white/20" />
 
             {/* Secure Payments Icons */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 font-sans">
               <span className="text-burgundy-100/70 font-semibold text-xs sm:text-sm mr-1">Secure Payments:</span>
-            
-            {/* Razorpay */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.06] border border-white/15 text-white shadow-sm hover:border-white/30 transition-all select-none">
-              <span className="font-bold text-[13px] tracking-tight lowercase">razorpay</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#02a0e9] inline-block shadow-[0_0_6px_#02a0e9]"></span>
-            </div>
 
-            {/* UPI */}
-            <div className="inline-flex items-center px-3 py-1 rounded-md bg-white/[0.06] border border-white/15 text-white shadow-sm hover:border-white/30 transition-all select-none">
-              <span className="font-black italic tracking-wider text-[12px]">UPI</span>
-            </div>
-
-            {/* VISA */}
-            <div className="inline-flex items-center px-2.5 py-1 rounded-md bg-white text-[#1a1f71] shadow-sm hover:bg-slate-50 transition-all select-none">
-              <span className="font-black italic tracking-tighter text-[13px] leading-none">VISA</span>
-            </div>
-
-            {/* Mastercard */}
-            <div className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 text-white shadow-sm hover:border-white/30 transition-all select-none">
-              <div className="flex items-center -space-x-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#eb001b] inline-block"></span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f00] inline-block opacity-90"></span>
+              {/* Razorpay */}
+              <div
+                className="inline-flex items-center justify-center w-[62px] h-[34px] px-1 rounded-md bg-white border border-[#D6DCE5] shadow-sm select-none"
+                title="Razorpay"
+                aria-label="Razorpay"
+              >
+                <svg viewBox="0 0 88 22" className="w-full h-[18px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.5 19.5L9.8 3.2L15.4 1.5L10.3 19.5H5.5Z" fill="#3395FF" />
+                  <path d="M1.5 19.5L4.7 8.4L10.1 6.7L6.7 19.5H1.5Z" fill="#072654" />
+                  <text x="16" y="16.5" fill="#072654" fontFamily="Arial, Helvetica, sans-serif" fontWeight="800" fontSize="14.5" letterSpacing="-0.4">Razorpay</text>
+                </svg>
               </div>
-              <span className="font-bold text-[12px] tracking-tight lowercase ml-0.5">mc</span>
-            </div>
 
-            {/* RuPay */}
-            <div className="inline-flex items-center px-3 py-1 rounded-md bg-white/[0.06] border border-white/15 text-white shadow-sm hover:border-white/30 transition-all select-none">
-              <span className="font-bold text-[13px] tracking-tight text-white">RuPay</span>
+              {/* UPI */}
+              <div
+                className="inline-flex items-center justify-center w-[54px] h-[34px] px-1 rounded-md bg-white border border-[#D6DCE5] shadow-sm select-none"
+                title="UPI"
+                aria-label="UPI"
+              >
+                <svg viewBox="0 0 60 24" className="w-full h-[20px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="2" y="18" fill="#4B4F56" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontStyle="italic" fontSize="18" letterSpacing="0.3">UPI</text>
+                  <path d="M39 3.5L48 12L39 20.5L41.8 12L39 3.5Z" fill="#F37920" />
+                  <path d="M46.5 3.5L55.5 12L46.5 20.5L49.3 12L46.5 3.5Z" fill="#097939" />
+                </svg>
+              </div>
+
+              {/* VISA */}
+              <div
+                className="inline-flex items-center justify-center w-[54px] h-[34px] px-1 rounded-md bg-white border border-[#D6DCE5] shadow-sm select-none"
+                title="Visa"
+                aria-label="Visa"
+              >
+                <svg viewBox="0 0 60 22" className="w-full h-[18px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="30" y="17.5" textAnchor="middle" fill="#1434CB" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontStyle="italic" fontSize="20.5" letterSpacing="-0.5">VISA</text>
+                </svg>
+              </div>
+
+              {/* Mastercard */}
+              <div
+                className="inline-flex items-center justify-center w-[54px] h-[34px] px-1 rounded-md bg-white border border-[#D6DCE5] shadow-sm select-none"
+                title="Mastercard"
+                aria-label="Mastercard"
+              >
+                <svg viewBox="0 0 42 26" className="w-auto h-[22px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="15" cy="13" r="10.5" fill="#EB001B" />
+                  <circle cx="27" cy="13" r="10.5" fill="#F79E1B" />
+                  <path d="M21 4.75a10.47 10.47 0 0 0-4.5 8.25c0 3.35 1.72 6.32 4.5 8.25a10.47 10.47 0 0 0 4.5-8.25c0-3.35-1.72-6.32-4.5-8.25z" fill="#FF5F00" />
+                </svg>
+              </div>
+
+              {/* RuPay */}
+              <div
+                className="inline-flex items-center justify-center w-[58px] h-[34px] px-1 rounded-md bg-white border border-[#D6DCE5] shadow-sm select-none"
+                title="RuPay"
+                aria-label="RuPay"
+              >
+                <svg viewBox="0 0 70 22" className="w-full h-[18px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="1" y="16.5" fill="#092E6E" fontFamily="Arial, Helvetica, sans-serif" fontWeight="900" fontStyle="italic" fontSize="16" letterSpacing="-0.4">RuPay</text>
+                  <path d="M51 3.5L59.5 11.5L51 19.5L53.7 11.5L51 3.5Z" fill="#F37920" />
+                  <path d="M57.5 3.5L66 11.5L57.5 19.5L60.2 11.5L57.5 3.5Z" fill="#097939" />
+                </svg>
+              </div>
             </div>
-          </div>
         </div>
 
           <div className="text-center md:text-right text-xs text-burgundy-200/60 space-y-1">
