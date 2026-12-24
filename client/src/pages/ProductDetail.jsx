@@ -138,6 +138,7 @@ export default function ProductDetail() {
     average: 4.95
   });
   const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewsError, setReviewsError] = useState(null);
 
   // Independent FAQs State (Non-blocking with authentic defaults)
   const [faqs, setFaqs] = useState(DEFAULT_PRODUCT_FAQS);
@@ -260,6 +261,7 @@ export default function ProductDetail() {
     const controller = new AbortController();
 
     async function loadReviews() {
+      setReviewsError(null);
       try {
         const queryParams = selectedProduct?.id ? { productId: selectedProduct.id } : {};
         const revRes = await api.get('/reviews', {
@@ -335,7 +337,15 @@ export default function ProductDetail() {
       if (res?.success) {
         addToast('Thank you! Your review has been submitted successfully.', 'success');
         if (res.review) {
-          setReviews(prev => [res.review, ...prev]);
+          setReviews(prev => {
+            const updated = [res.review, ...prev];
+            const total = updated.reduce((sum, r) => sum + Number(r.rating || 5), 0);
+            setReviewStats({
+              count: updated.length,
+              average: (total / updated.length).toFixed(1)
+            });
+            return updated;
+          });
         }
         setShowReviewForm(false);
         setReviewForm({ author_name: '', rating: 5, title: '', comment: '', location: '' });
@@ -582,17 +592,26 @@ export default function ProductDetail() {
 
             {/* Reviews & Stock */}
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-1.5 text-brand-gold text-sm font-bold">
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('reviews');
+                  const el = document.getElementById('product-tabs-section');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="flex items-center space-x-1.5 text-brand-gold text-sm font-bold hover:opacity-80 transition-opacity cursor-pointer"
+                title="View customer reviews"
+              >
                 <div className="flex">
                   {[1, 2, 3, 4, 5].map(i => (
                     <Star key={i} className="w-4 h-4 fill-brand-gold text-brand-gold" />
                   ))}
                 </div>
                 <span className="text-brand-darkPurple">{reviewStats.average || '4.9'} / 5.0</span>
-                <span className="text-[#805A82] font-normal text-xs">
+                <span className="text-[#805A82] font-normal text-xs underline decoration-brand-primaryPink/40 underline-offset-2">
                   ({reviewStats.count > 0 ? `${reviewStats.count}+ Reviews` : 'Verified Reviews'})
                 </span>
-              </div>
+              </button>
 
               <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                 ● In Stock & Ready to Ship
@@ -763,7 +782,7 @@ export default function ProductDetail() {
         </div>
 
         {/* Tabbed Interactive Deep-Dive Sections */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-brand-primaryPink/25 shadow-md space-y-8">
+        <div id="product-tabs-section" className="bg-white rounded-3xl p-6 sm:p-10 border border-brand-primaryPink/25 shadow-md space-y-8 scroll-mt-24">
           <div className="flex border-b border-brand-primaryPink/20 space-x-4 sm:space-x-8 overflow-x-auto">
             <button
               type="button"
